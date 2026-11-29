@@ -17,10 +17,10 @@
 dataset: datasets/insertion_container # options: datasets/insertion_container, datasets/insertion_fixed_container_pose, datasets/insertion_container_with_obstacle
 
 # 1. Your policy: what it is, what it sees, what it does
-policy_name: my_first_policy # its runs are saved in policies/<policy_name>/
+policy_name: riemannian # its runs are saved in policies/<policy_name>/
 
 policy:
-  type: student/euclidean.py:EuclideanPolicy  # Alternative: student/riemannian.py:RiemannianPolicy
+  type: student/riemannian.py:RiemannianPolicy  # Alternative: student/euclidean.py:EuclideanPolicy
   hidden: [64, 64]
   embedding_noise: 0.1 # training only: noise added to the (normalised) vision embeddings
   input_features: [left.ee.pose, container.embedding]
@@ -41,9 +41,9 @@ training:
 
 # 3. Running a trained policy (python scripts/run_policy.py)
 run:
-  checkpoint: policies/pretrained/insertion_container.pt   # YOURS: policies/{policy_name}/checkpoints/best.pt
+  checkpoint: policies/{policy_name}/insertion_container.pt   # YOURS: policies/{policy_name}/checkpoints/best.pt
 
 # 4. Scoring a trained policy in the simulator (python scripts/evaluate_insertion_sim.py)
 evaluate:
-  checkpoint: policies/pretrained/insertion_container.pt   # YOURS: policies/{policy_name}/checkpoints/best.pt
+  checkpoint: policies/{policy_name}/insertion_container.pt   # YOURS: policies/{policy_name}/checkpoints/best.pt
   demos: validation # "validation", "all", or a list such as [24, 27]
