@@ -1,0 +1,166 @@
+{
+  "training": {
+    "final_distance": 0.2659797075965389,
+    "path_distance": 0.19913462868830537,
+    "straight_line_path_distance": 0.034315040510099,
+    "per_demo": {
+      "demo 0": {
+        "final_distance": 0.28998069999494186,
+        "path_distance": 0.2255079923883272,
+        "straight_line_path_distance": 0.026602425219079382
+      },
+      "demo 1": {
+        "final_distance": 0.19559722133407043,
+        "path_distance": 0.12579870611020358,
+        "straight_line_path_distance": 0.031910650901666275
+      },
+      "demo 2": {
+        "final_distance": 0.3072383728365108,
+        "path_distance": 0.23929111629128189,
+        "straight_line_path_distance": 0.03368026419228898
+      },
+      "demo 3": {
+        "final_distance": 0.29623177290331104,
+        "path_distance": 0.23303986401145968,
+        "straight_line_path_distance": 0.023640192141553034
+      },
+      "demo 4": {
+        "final_distance": 0.2193281017347514,
+        "path_distance": 0.15601610103355337,
+        "straight_line_path_distance": 0.011999796508036386
+      },
+      "demo 5": {
+        "final_distance": 0.24578396141926764,
+        "path_distance": 0.2325132616108643,
+        "straight_line_path_distance": 0.05069639332663388
+      },
+      "demo 6": {
+        "final_distance": 0.27648065234069225,
+        "path_distance": 0.21970379528037495,
+        "straight_line_path_distance": 0.03273806385515458
+      },
+      "demo 7": {
+        "final_distance": 0.20126392895525547,
+        "path_distance": 0.12413948299031753,
+        "straight_line_path_distance": 0.02858655328322926
+      },
+      "demo 8": {
+        "final_distance": 0.16895252909004307,
+        "path_distance": 0.13851346488514,
+        "straight_line_path_distance": 0.033732672423389926
+      },
+      "demo 9": {
+        "final_distance": 0.2890265599755004,
+        "path_distance": 0.2435189311775073,
+        "straight_line_path_distance": 0.05537578606454851
+      },
+      "demo 10": {
+        "final_distance": 0.40193374330201503,
+        "path_distance": 0.3524113481009291,
+        "straight_line_path_distance": 0.054009263969771536
+      },
+      "demo 11": {
+        "final_distance": 0.22836049158281083,
+        "path_distance": 0.20079612465414626,
+        "straight_line_path_distance": 0.06105634516288046
+      },
+      "demo 12": {
+        "final_distance": 0.25719085262399954,
+        "path_distance": 0.1690957413568265,
+        "straight_line_path_distance": 0.023295185221469023
+      },
+      "demo 13": {
+        "final_distance": 0.3223928026078313,
+        "path_distance": 0.23943749119463198,
+        "straight_line_path_distance": 0.03929570813777929
+      },
+      "demo 14": {
+        "final_distance": 0.29620612921085904,
+        "path_distance": 0.21260531873524605,
+        "straight_line_path_distance": 0.0338836666634486
+      },
+      "demo 15": {
+        "final_distance": 0.29258568367011767,
+        "path_distance": 0.22151101755272662,
+        "straight_line_path_distance": 0.02779075220867631
+      },
+      "demo 16": {
+        "final_distance": 0.23082531310757445,
+        "path_distance": 0.13549502598954302,
+        "straight_line_path_distance": 0.05236974088791233
+      },
+      "demo 17": {
+        "final_distance": 0.34438096766970044,
+        "path_distance": 0.2904394792466876,
+        "straight_line_path_distance": 0.055000467764042126
+      },
+      "demo 18": {
+        "final_distance": 0.28727397892045087,
+        "path_distance": 0.24272485924686565,
+        "straight_line_path_distance": 0.055614386328054446
+      },
+      "demo 19": {
+        "final_distance": 0.36910153973272697,
+        "path_distance": 0.25016352234754996,
+        "straight_line_path_distance": 0.017014616246148116
+      },
+      "demo 20": {
+        "final_distance": 0.22621464987352105,
+        "path_distance": 0.11509341313709759,
+        "straight_line_path_distance": 0.016648432517902857
+      },
+      "demo 21": {
+        "final_distance": 0.2748820439477391,
+        "path_distance": 0.1878081711421106,
+        "straight_line_path_distance": 0.012141059882891096
+      },
+      "demo 22": {
+        "final_distance": 0.21488030072088474,
+        "path_distance": 0.14385139016926993,
+        "straight_line_path_distance": 0.030513875735301454
+      },
+      "demo 23": {
+        "final_distance": 0.14740068476235826,
+        "path_distance": 0.07975546986666858,
+        "straight_line_path_distance": 0.01596467360051805
+      }
+    }
+  },
+  "validation": {
+    "final_distance": 0.15172717504832556,
+    "path_distance": 0.10755549125127935,
+    "straight_line_path_distance": 0.04184375843183032,
+    "per_demo": {
+      "demo 24": {
+        "final_distance": 0.2151439735813894,
+        "path_distance": 0.12531760502661102,
+        "straight_line_path_distance": 0.04164996462878463
+      },
+      "demo 25": {
+        "final_distance": 0.14881780264349845,
+        "path_distance": 0.09850560430075939,
+        "straight_line_path_distance": 0.03472427410391591
+      },
+      "demo 26": {
+        "final_distance": 0.0870423942669347,
+        "path_distance": 0.08701803290747466,
+        "straight_line_path_distance": 0.04255359670556626
+      },
+      "demo 27": {
+        "final_distance": 0.1638043128290958,
+        "path_distance": 0.1282712277603399,
+        "straight_line_path_distance": 0.04491371621983503
+      },
+      "demo 28": {
+        "final_distance": 0.16561961031359215,
+        "path_distance": 0.13426099902556957,
+        "straight_line_path_distance": 0.043982908583080356
+      },
+      "demo 29": {
+        "final_distance": 0.12993495665544272,
+        "path_distance": 0.07195947848692158,
+        "straight_line_path_distance": 0.043238090349799724
+      }
+    }
+  }
+}
