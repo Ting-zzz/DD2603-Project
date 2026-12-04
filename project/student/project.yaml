@@ -13,15 +13,25 @@
 #  {policy_name} below is replaced by its value.
 # =====================================================================================================
 
+# ---------------------------------- Ting -------------------------------------------------------------
+# constraints on pose & duration
+# insertion_fixed_container_pose_rfm_policy runs with constraints under duration = 60
+# insertion_fixed_container_pose_example_policy runs with pose constraints and performs good
+# insertion_fixed_container_pose_euclidean_policy(has no best.pt, use last.pt) runs with pose constraints but cannot converge in time
+# insertion_fixed_container_pose_euclidean_policy_2(has no best.pt, use last.pt) chunk_size=16, execute_steps=8, can sometimes converge in time, but not always
+# velocity works better than pose
+# ------------------------------------ Fu -------------------------------------------------------------
+
 # 0. Choose dataset
-dataset: datasets/insertion_container # options: datasets/insertion_container, datasets/insertion_fixed_container_pose, datasets/insertion_container_with_obstacle
+dataset: datasets/insertion_fixed_container_pose # options: datasets/insertion_container, datasets/insertion_fixed_container_pose, datasets/insertion_container_with_obstacle
 
 # 1. Your policy: what it is, what it sees, what it does
-policy_name: my_first_policy # its runs are saved in policies/<policy_name>/
+policy_name: insertion_fixed_container_pose_rfm_policy # its runs are saved in policies/<policy_name>/
+# action_chunk / pose velocity / policy
 
 policy:
-  type: student/euclidean.py:EuclideanPolicy  # Alternative: student/riemannian.py:RiemannianPolicy
-  hidden: [64, 64]
+  type: student/riemannian.py:RiemannianPolicy # example_policy.py:ExamplePolicy or euclidean.py:EuclideanPolicy  # Alternative: student/riemannian.py:RiemannianPolicy
+  hidden: [256, 256]
   embedding_noise: 0.1 # training only: noise added to the (normalised) vision embeddings
   input_features: [left.ee.pose, container.embedding]
   embedding_dim: 3 # the vision encoder's output reduced to its first 3 principal components (PCA), or null for all (1024) of it
@@ -41,9 +51,10 @@ training:
 
 # 3. Running a trained policy (python scripts/run_policy.py)
 run:
-  checkpoint: policies/pretrained/insertion_container.pt   # YOURS: policies/{policy_name}/checkpoints/best.pt
+  checkpoint: policies/insertion_fixed_container_pose_euclidean_policy_2/checkpoints/last.pt
+  duration: 60 # seconds
 
 # 4. Scoring a trained policy in the simulator (python scripts/evaluate_insertion_sim.py)
 evaluate:
-  checkpoint: policies/pretrained/insertion_container.pt   # YOURS: policies/{policy_name}/checkpoints/best.pt
-  demos: validation # "validation", "all", or a list such as [24, 27]
+  checkpoint: policies/insertion_fixed_container_pose_euclidean_policy_2/checkpoints/last.pt   # YOURS: policies/{policy_name}/checkpoints/best.pt
+  demos: all # "validation", "all", or a list such as [24, 27]
