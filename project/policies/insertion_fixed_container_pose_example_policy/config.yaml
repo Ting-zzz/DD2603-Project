@@ -41,7 +41,7 @@ run:
 evaluate:
   checkpoint: policies/insertion_fixed_container_pose_example_policy/checkpoints/best.pt
   dataset: null
-  demos: validation
+  demos: all
   speed: 0.7
   duration: 25
 report:
