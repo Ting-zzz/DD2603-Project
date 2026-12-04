@@ -20,7 +20,7 @@
 # insertion_fixed_container_pose_euclidean_policy(has no best.pt, use last.pt) runs with pose constraints but cannot converge in time
 # insertion_fixed_container_pose_euclidean_policy_2(has no best.pt, use last.pt) chunk_size=16, execute_steps=8, can sometimes converge in time, but not always
 # velocity works better than pose
-# ------------------------------------ Fu -------------------------------------------------------------
+# ------------------------------------------------------------------------------------------------------
 
 # 0. Choose dataset
 dataset: datasets/insertion_fixed_container_pose # options: datasets/insertion_container, datasets/insertion_fixed_container_pose, datasets/insertion_container_with_obstacle
