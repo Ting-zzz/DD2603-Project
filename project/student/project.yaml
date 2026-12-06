@@ -1,60 +1,62 @@
-# =====================================================================================================
-#  student/project.yaml: your settings. Every script reads them from here, so you run each one with
-#  no arguments, from the top of the repository:
-#
-#    python scripts/train.py                     train your policy                    -> policy, training
-#    python scripts/run_policy.py                run a policy on the robot / sim      -> run
-#    python scripts/evaluate_sim.py              score a policy in the simulator      -> evaluate
-#
-#  Anything not set here comes from configs/defaults.yaml (the task, the data preparation, the robot):
-#  the same for everyone, so policies stay comparable. To change one of those, copy just that
-#  setting here. 
-#  Setting anything via the command line will override these (e.g. `--demo 24`).
-#  {policy_name} below is replaced by its value.
-# =====================================================================================================
-
-# ---------------------------------- Ting -------------------------------------------------------------
-# constraints on pose & duration
-# insertion_fixed_container_pose_rfm_policy runs with constraints under duration = 60
-# insertion_fixed_container_pose_example_policy runs with pose constraints and performs good
-# insertion_fixed_container_pose_euclidean_policy(has no best.pt, use last.pt) runs with pose constraints but cannot converge in time
-# insertion_fixed_container_pose_euclidean_policy_2(has no best.pt, use last.pt) chunk_size=16, execute_steps=8, can sometimes converge in time, but not always
-# velocity works better than pose
-# ------------------------------------------------------------------------------------------------------
-
-# 0. Choose dataset
-dataset: datasets/insertion_fixed_container_pose # options: datasets/insertion_container, datasets/insertion_fixed_container_pose, datasets/insertion_container_with_obstacle
-
-# 1. Your policy: what it is, what it sees, what it does
-policy_name: insertion_fixed_container_pose_rfm_policy # its runs are saved in policies/<policy_name>/
-# action_chunk / pose velocity / policy
+dataset: datasets/insertion_fixed_container_pose
+policy_name: fm_riemannian_centroid_4_1
 
 policy:
-  type: student/riemannian.py:RiemannianPolicy # example_policy.py:ExamplePolicy or euclidean.py:EuclideanPolicy  # Alternative: student/riemannian.py:RiemannianPolicy
+  type: student/riemannian.py:RiemannianPolicy
   hidden: [256, 256]
-  embedding_noise: 0.1 # training only: noise added to the (normalised) vision embeddings
-  input_features: [left.ee.pose, container.embedding]
-  embedding_dim: 3 # the vision encoder's output reduced to its first 3 principal components (PCA), or null for all (1024) of it
-  output_features: [left.commands.arm.ee.pose, left.commands.gripper] # Diego - I assume we'll be dealing with position commands and not velocities, so the policy outputs a pose and a gripper command
-  chunk_size: 1 # how many actions the policy predicts at once (action chunking)
-  execute_steps: 1 # how many of the predicted actions the robot runs before the next prediction
+  input_features: [left.ee.pose, container.embedding, left.gripper.closing]
+  output_features: [left.commands.arm.ee.pose, left.commands.gripper]
+  source_std: 0.3
+  release_weight: 2
+  initialization_seed: 0
+  chunk_size: 4
+  execute_steps: 1
 
-# 2. Training the policy (python scripts/train.py)
 training:
-  epochs: 1000
+  epochs: 150
   batch_size: 256
   lr: 0.001
-  weight_decay: 0.0001 # pulls the weights towards zero (AdamW)
+  weight_decay: 0.0001
   seed: 0
   checkpoint_every: 100
-  rollout_every: 100
+  rollout_every: 25
 
-# 3. Running a trained policy (python scripts/run_policy.py)
 run:
-  checkpoint: policies/insertion_fixed_container_pose_euclidean_policy_2/checkpoints/last.pt
-  duration: 60 # seconds
+  checkpoint: policies/{policy_name}/checkpoints/best.pt
 
-# 4. Scoring a trained policy in the simulator (python scripts/evaluate_insertion_sim.py)
 evaluate:
-  checkpoint: policies/insertion_fixed_container_pose_euclidean_policy_2/checkpoints/last.pt   # YOURS: policies/{policy_name}/checkpoints/best.pt
-  demos: all # "validation", "all", or a list such as [24, 27]
+  checkpoint: policies/{policy_name}/checkpoints/best.pt
+  demos: validation
+
+# The hand pose stays in the robot base frame. The camera centroid stays in metres.
+preprocessing:
+  steps:
+    - type: resample
+      dt: 0.05
+      hold: [container.pointcloud, camera_centre.image]
+    - type: pointcloud_encoder
+      feature: container.pointcloud
+      backbone: none
+      centroid: true
+    - type: quaternion_sign
+      features: [left.ee.pose, right.ee.pose]
+    - type: pose_to_velocity
+      pose_feature: left.ee.pose
+      output_feature: left.commands.arm.ee.velocity
+    - type: pose_to_velocity
+      pose_feature: right.ee.pose
+      output_feature: right.commands.arm.ee.velocity
+    - type: corrective_noise
+      pose_feature: left.ee.pose
+      velocity_feature: left.commands.arm.ee.velocity
+      position_std: 0.01
+      rotation_std_deg: 3.0
+      copies: 5
+    - type: normalize
+      features: [left.ee.pose, right.ee.pose]
+      method: minmax
+      dims: [0, 1, 2]
+    - type: normalize
+      features: [left.commands.arm.ee.velocity, right.commands.arm.ee.velocity]
+      method: maxabs
+      clip: true

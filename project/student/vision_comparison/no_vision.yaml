@@ -1,10 +1,10 @@
 dataset: datasets/insertion_fixed_container_pose
-policy_name: fm_absolute_no_vision
+policy_name: fixed_container_euclidean_no_vision
 
 policy:
   type: student/euclidean_Diego.py:EuclideanPolicy
   hidden: [256, 256]
-  input_features: [left.ee.pose, left.gripper.closing]
+  input_features: [left.ee.pose]
   output_features: [left.commands.arm.ee.pose, left.commands.gripper]
   source_std: 0.3
   initialization_seed: 0

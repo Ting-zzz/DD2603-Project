@@ -1,0 +1,28 @@
+dataset: datasets/insertion_fixed_container_pose
+policy_name: ding_rfmp_rgb_wrist_quaternion
+policy:
+  type: student/ding_rfmp/policy.py:DingRFMP
+  dt: 0.05
+  chunk_size: 16
+  execute_steps: 8
+  observe_wrist_orientation: true
+  prior_std: 1.0
+  nfe: 5
+training:
+  epochs: 300
+  batch_size: 256
+  microbatch: 4
+  lr: 0.0001
+  weight_decay: 0.001
+  ema_decay: 0.999
+  seed: 0
+  validation_demos: [2, 11]
+run:
+  speed: 0.7
+  duration: 25
+  panel: true
+  wait_for_enter: true
+  checkpoint: policies/{policy_name}/checkpoints/best.pt
+evaluate:
+  checkpoint: policies/{policy_name}/checkpoints/best.pt
+  demos: validation
