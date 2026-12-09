@@ -22,7 +22,6 @@ deprecated/
 # Demonstrations and trained policies (scripts/train.py); policies/pretrained/ is the course's
 data/
 models/
-policies/*
 !policies/pretrained/
 datasets/
 # MuJoCo's own warnings log, and sim evaluations of the pretrained policy

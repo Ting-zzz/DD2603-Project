@@ -1,62 +1,52 @@
-dataset: datasets/insertion_fixed_container_pose
-policy_name: fm_riemannian_centroid_4_1
+# =====================================================================================================
+#  student/project.yaml: run these commands from the top of the repository.
+#  The student launcher adds pose coordinates and observation history to the course pipeline.
+#
+#    python student/pose_flow_policy.py train
+#    python student/pose_flow_policy.py run
+#    python student/pose_flow_policy.py evaluate
+#
+#  Anything not set here comes from configs/defaults.yaml (the task, the data preparation, the robot):
+#  the same for everyone, so policies stay comparable. To change one of those, copy just that
+#  setting here.
+#  Setting anything via the command line will override these (e.g. `--demo 24`).
+#  {policy_name} below is replaced by its value.
+# =====================================================================================================
+
+# 0. Choose dataset
+dataset: datasets/insertion_fixed_container_pose # options: datasets/insertion_container, datasets/insertion_fixed_container_pose, datasets/insertion_container_with_obstacle
+
+# 1. Your policy: what it is, what it sees, what it does
+policy_name: RFMP
 
 policy:
-  type: student/riemannian.py:RiemannianPolicy
+  type: student/pose_flow_policy.py:RFMP
   hidden: [256, 256]
-  input_features: [left.ee.pose, container.embedding, left.gripper.closing]
-  output_features: [left.commands.arm.ee.pose, left.commands.gripper]
-  source_std: 0.3
-  release_weight: 2
+  source_std: 0.3 # inference uses half the training spread (Only god knows why it was necessary)
+  release_weight: 4.0 # An open command in the demo gives its gripper error 4× weight. All other errors keep weight 1.
   initialization_seed: 0
-  chunk_size: 4
-  execute_steps: 1
-
+  input_features: [left.ee.pose, container.embedding, rfmp.context]
+  embedding_dim: 3 # three centroid coordinates plus three PointNet++ PCA components
+  output_features: [left.commands.arm.ee.pose, left.commands.gripper]
+  chunk_size: 1 # how many actions the policy predicts at once (action chunking)
+  execute_steps: 1 # how many of the predicted actions the robot runs before the next prediction
+# 2. Training
 training:
   epochs: 150
   batch_size: 256
-  lr: 0.001
-  weight_decay: 0.0001
+  lr: 0.0001
+  weight_decay: 0.0001 # pulls the weights towards zero (AdamW)
   seed: 0
   checkpoint_every: 100
   rollout_every: 25
 
+# 3. Running a trained policy in the simulator
 run:
   checkpoint: policies/{policy_name}/checkpoints/best.pt
+  duration: 40
 
+# 4. Scoring a trained policy in the simulator
 evaluate:
   checkpoint: policies/{policy_name}/checkpoints/best.pt
-  demos: validation
-
-# The hand pose stays in the robot base frame. The camera centroid stays in metres.
-preprocessing:
-  steps:
-    - type: resample
-      dt: 0.05
-      hold: [container.pointcloud, camera_centre.image]
-    - type: pointcloud_encoder
-      feature: container.pointcloud
-      backbone: none
-      centroid: true
-    - type: quaternion_sign
-      features: [left.ee.pose, right.ee.pose]
-    - type: pose_to_velocity
-      pose_feature: left.ee.pose
-      output_feature: left.commands.arm.ee.velocity
-    - type: pose_to_velocity
-      pose_feature: right.ee.pose
-      output_feature: right.commands.arm.ee.velocity
-    - type: corrective_noise
-      pose_feature: left.ee.pose
-      velocity_feature: left.commands.arm.ee.velocity
-      position_std: 0.01
-      rotation_std_deg: 3.0
-      copies: 5
-    - type: normalize
-      features: [left.ee.pose, right.ee.pose]
-      method: minmax
-      dims: [0, 1, 2]
-    - type: normalize
-      features: [left.commands.arm.ee.velocity, right.commands.arm.ee.velocity]
-      method: maxabs
-      clip: true
+  duration: 40
+  demos: validation # "validation", "all", or a list such as [24, 27]
