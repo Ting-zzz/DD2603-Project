@@ -14,16 +14,16 @@
 # =====================================================================================================
 
 # 0. Choose dataset
-dataset: datasets/insertion_fixed_container_pose # options: datasets/insertion_container, datasets/insertion_fixed_container_pose, datasets/insertion_container_with_obstacle
+dataset: datasets/insertion_container # options: datasets/insertion_container, datasets/insertion_fixed_container_pose, datasets/insertion_container_with_obstacle
 
 # 1. Your policy: what it is, what it sees, what it does
-policy_name: EFMP # Change to RFMP for Riemannian
+policy_name: RFMP_new # Change to RFMP for Riemannian
 
 policy:
-  type: student/pose_flow_policy.py:EFMP # Change to RFMP for Riemannian
+  type: student/pose_flow_policy.py:RFMP # Change to RFMP for Riemannian
   hidden: [256, 256]
   source_std: 0.3 # inference uses half the training spread (Only god knows why it was necessary)
-  release_weight: 4.0 # An open command in the demo gives its gripper error 4× weight. All other errors keep weight 1.
+  release_weight: 2.0 # An open command in the demo gives its gripper error 4× weight. All other errors keep weight 1.
   initialization_seed: 0
   input_features: [left.ee.pose, container.embedding, rfmp.context]
   embedding_dim: 3 # three centroid coordinates plus three PointNet++ PCA components
@@ -32,7 +32,7 @@ policy:
   execute_steps: 1 # how many of the predicted actions the robot runs before the next prediction
 # 2. Training
 training:
-  epochs: 150
+  epochs: 300
   batch_size: 256
   lr: 0.0001
   weight_decay: 0.0001 # pulls the weights towards zero (AdamW)

@@ -1,0 +1,22 @@
+{
+  "success_rate": 1.0,
+  "dataset": "datasets/insertion_fixed_container_pose",
+  "runs": {
+    "demo 2": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.1741,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0482,
+      "run": "logs/PolicyController/run_433"
+    },
+    "demo 11": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.1741,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0064,
+      "run": "logs/PolicyController/run_434"
+    }
+  }
+}

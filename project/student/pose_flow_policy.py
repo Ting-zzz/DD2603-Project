@@ -308,6 +308,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 PROJECT_CONFIG = PROJECT_ROOT / "student/project.yaml"
 WRIST_POSE = "left.ee.pose"
 TARGET_POSE = "left.commands.arm.ee.pose"
+CONTAINER_POINTCLOUD = "container.pointcloud"
 CONTAINER_EMBEDDING = "container.embedding"
 PREVIOUS_OBSERVATION = "rfmp.context"
 
@@ -471,20 +472,41 @@ def train_policy(config):
     ) # This puts measured wrist and target wrist positions in the same frame / coordinates
     course_pipeline_factory = Pipeline.from_config
     course_offline_rollout = evaluation.rollout
+    right_held_container = Path(config["dataset"]).name in {
+        "insertion_container", "insertion_fixed_container_pose",
+    }
 
     def build_training_pipeline(steps):
         pipeline = course_pipeline_factory(steps)
         link_stock_normalizers(pipeline)
         return pipeline
 
-    def offline_rollout_with_fresh_history(saved, *args, **kwargs):
-        reset_observation_history(saved["pipeline"])
-        return course_offline_rollout(saved, *args, **kwargs)
+    def offline_rollout(saved, start, n_steps, goal=None, context=None):
+        pipeline = saved["pipeline"]
+        reset_observation_history(pipeline)
+        if (
+            right_held_container
+            and context is not None
+            and CONTAINER_POINTCLOUD in context
+            and evaluation.moved_arms(saved) == ["left"]
+        ):
+            # The evaluator translates clouds in its context when the moving hand grips.
+            # Feed this demo's stationary container cloud directly to preprocessing.
+            context = context.copy()
+            container_cloud = context.pop(CONTAINER_POINTCLOUD)
+            process_observation = pipeline.process_observation
+
+            def observe_with_stationary_container(frame):
+                return process_observation({**frame, CONTAINER_POINTCLOUD: container_cloud})
+
+            with patch.object(pipeline, "process_observation", observe_with_stationary_container):
+                return course_offline_rollout(saved, start, n_steps, goal, context)
+        return course_offline_rollout(saved, start, n_steps, goal, context)
 
     # Use the course trainer with our extra steps and clear history between its offline rollouts.
     with (
         patch.object(Pipeline, "from_config", build_training_pipeline),
-        patch.object(evaluation, "rollout", offline_rollout_with_fresh_history),
+        patch.object(evaluation, "rollout", offline_rollout),
     ):
         training.train_from_config(config)
 
