@@ -201,8 +201,6 @@ class RFMP(nn.Module):
         # The course runner splits this flat chunk into commands and converts wrist XYZ back to metres.
         return actions.flatten().cpu().numpy()
 
-# Implement Euclidean pls, probably it's a codex prompt away, since it's the same as RFMP but with
-# different treatment for quaternions
 class EFMP(nn.Module):
     """Euclidean. Learn wrist-relative pose targets and return absolute poses and gripper commands."""
     def __init__(
@@ -217,16 +215,92 @@ class EFMP(nn.Module):
         release_weight=1.0,  # Equal weighting by default. The project YAML sets this to 4.
     ):
         super().__init__()
-        pass
+        self.chunk_size = output_dim // COMMAND_SIZE
+        self.wrist_pose_slice = feature_slices(features)["left.ee.pose"]
+        self.source_std = source_std # Spread of the action during training
+        self.integration_steps = integration_steps
+        self.release_weight = release_weight # Multiplier for the gripper error to help train opening
+        layer_input_width = input_dim + output_dim + 1
+        layers = []
+        with torch.random.fork_rng(devices=[]): # seed
+            torch.random.default_generator.manual_seed(initialization_seed)
+            for layer_output_width in hidden:
+                layers.extend([nn.Linear(layer_input_width, layer_output_width), LearnableSwish()])
+                layer_input_width = layer_output_width
+            layers.append(nn.Linear(layer_input_width, output_dim))
+            self.endpoint_network = nn.Sequential(*layers)
+
+    def wrist_reference(self, observation):
+        """Make an action-shaped reference with the measured wrist and zero grip."""
+        wrist_pose = observation[:, None, self.wrist_pose_slice]
+        return torch.cat((wrist_pose, torch.zeros_like(wrist_pose[..., :1])), dim=-1)
+
+    def remaining_update(self, observation, actions, flow_time):
+        network_input = torch.cat((observation, actions.flatten(start_dim=1), flow_time), dim=-1)
+        wrist_offsets = self.endpoint_network(network_input).reshape(-1, self.chunk_size, COMMAND_SIZE) # This calls the network because the network predicts where the wrist should move
+        target_actions = self.wrist_reference(observation) + wrist_offsets # This adds the offset to get the absolute pose
+        return target_actions - actions
+
     def forward(self, observation, actions, flow_time):
-        pass
+        """Turn the remaining move into a flow rate for the Euler integrator"""
+        time_left = 1 - flow_time.unsqueeze(-1)
+        return self.remaining_update(observation, actions, flow_time) / time_left
+
+    def sample_source(self, observation, std):
+        """Draw one noisy wrist reference, we share this across the chunk"""
+        noise = observation.new_empty(len(observation), 1, UPDATE_SIZE).normal_(std=std)
+        starting_action = apply_pose_update(self.wrist_reference(observation), noise)
+        return starting_action.expand(-1, self.chunk_size, -1)
 
     def loss(self, observation, demonstrated_actions):
-        pass
+        """Learn the remaining wrist and gripper update along the flow path"""
+        target_actions = demonstrated_actions.reshape(-1, self.chunk_size, COMMAND_SIZE)
+        starting_actions = self.sample_source(observation, self.source_std)
+        # Choose the target quaternion sign closest to the starting quaternion.
+        start_quaternion = starting_actions[..., QUATERNION]
+        target_quaternion = target_actions[..., QUATERNION]
+        dot = (start_quaternion * target_quaternion).sum(dim=-1, keepdim=True)
+        aligned_quaternion = torch.where(dot < 0, -target_quaternion, target_quaternion)
+        target_actions = torch.cat((target_actions[..., XYZ], aligned_quaternion, target_actions[..., COMMAND_GRIP]), dim=-1)
 
+        full_update = target_actions - starting_actions  # Flow velocity x_1 - x_0.
+        flow_time = torch.rand_like(observation[:, :1])
+        elapsed = flow_time.unsqueeze(-1)
+
+        intermediate_actions = starting_actions + elapsed * full_update  # x_t = x_0 + t * (x_1 - x_0).
+
+        expected_remaining = (1 - elapsed) * full_update
+        predicted_remaining = self.remaining_update(observation, intermediate_actions, flow_time)
+        squared_error = (predicted_remaining - expected_remaining).square()
+
+        # Now we need to fix the issue of gripper not opening again on EFMP Xd
+        # I'm not proud of this solution - Diego
+        open_command = target_actions[..., COMMAND_GRIP] <= 0.36
+        weights = torch.ones_like(squared_error) # All actions weight 1
+        weights[..., COMMAND_GRIP] = torch.where(open_command, self.release_weight, 1.0) # Set the weights of gripper error bigger
+        return (weights * squared_error).mean() # MSE
+
+
+    @torch.no_grad()
     def predict(self, observation):
-        pass
-    pass    
+        """Integrate the learned flow from the wrist reference"""
+        observation = torch.as_tensor(observation).to(self.endpoint_network[0].weight).reshape(1, -1)
+        actions = self.sample_source(observation, self.source_std / 2)
+        starting_quaternion = actions[..., QUATERNION]
+
+        for step in range(self.integration_steps):
+            flow_time = observation.new_full((1, 1), step / self.integration_steps)
+            flow_rate = self(observation, actions, flow_time)
+            actions = actions + flow_rate / self.integration_steps
+
+        # Project the final quaternion to unit length after the Euclidean steps.
+        quaternion = actions[..., QUATERNION]
+        norm = quaternion.norm(dim=-1, keepdim=True)
+        quaternion = torch.where(norm <= torch.finfo(quaternion.dtype).eps, starting_quaternion, quaternion)
+        quaternion = nn.functional.normalize(quaternion, dim=-1)
+        commands = torch.cat((actions[..., XYZ], quaternion, actions[..., COMMAND_GRIP]), dim=-1)
+        return commands.flatten().cpu().numpy()
+
 # Everything below is just to connect to the course's pipeline.
 
 # Observation preparation and history
@@ -384,6 +458,7 @@ def link_stock_normalizers(pipeline):
 
 # Let the course trainer and checkpoint loader use the class already imported here.
 POLICIES["student/pose_flow_policy.py:RFMP"] = RFMP
+POLICIES["student/pose_flow_policy.py:EFMP"] = EFMP
 
 
 def train_policy(config):

@@ -17,10 +17,10 @@
 dataset: datasets/insertion_fixed_container_pose # options: datasets/insertion_container, datasets/insertion_fixed_container_pose, datasets/insertion_container_with_obstacle
 
 # 1. Your policy: what it is, what it sees, what it does
-policy_name: RFMP
+policy_name: EFMP # Change to RFMP for Riemannian
 
 policy:
-  type: student/pose_flow_policy.py:RFMP
+  type: student/pose_flow_policy.py:EFMP # Change to RFMP for Riemannian
   hidden: [256, 256]
   source_std: 0.3 # inference uses half the training spread (Only god knows why it was necessary)
   release_weight: 4.0 # An open command in the demo gives its gripper error 4× weight. All other errors keep weight 1.
