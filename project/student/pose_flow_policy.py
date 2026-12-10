@@ -46,17 +46,20 @@ def multiply_quaternions(first: torch.Tensor, second: torch.Tensor) -> torch.Ten
     return torch.cat((scalar, vector), dim=-1)
 
 
-def rotation_update_to_quaternion(rotation_update: torch.Tensor) -> torch.Tensor:
-    """Map a three-component tangent update to a unit quaternion using the exponential map."""
+def quat_exp(start: torch.Tensor, rotation_update: torch.Tensor) -> torch.Tensor:
+    """Apply the quaternion exponential at start using a three-component local tangent."""
     # The vector points along the rotation axis. Its length is half the physical angle in radians.
     half_angle = rotation_update.norm(dim=-1, keepdim=True)
     # torch.sinc gives sin(half_angle) / half_angle here, including the limit of 1 at zero.
     vector = torch.sinc(half_angle / math.pi) * rotation_update
-    return torch.cat((half_angle.cos(), vector), dim=-1)
+    rotation_step = torch.cat((half_angle.cos(), vector), dim=-1)
+    orientation = multiply_quaternions(start, rotation_step)
+    # Remove numerical drift from repeated quaternion products during integration.
+    return nn.functional.normalize(orientation, dim=-1)
 
 
-def shortest_rotation_update(start: torch.Tensor, goal: torch.Tensor) -> torch.Tensor:
-    """Express the shortest rotation from start to goal in the start orientation's frame."""
+def quat_log(start: torch.Tensor, goal: torch.Tensor) -> torch.Tensor:
+    """Return the shortest logarithm from start to goal in start's local tangent coordinates."""
     # For a unit quaternion, negating its vector part gives the inverse. Removing
     # the starting orientation leaves just the rotation needed to reach the goal.
     inverse_start = torch.cat((start[..., :1], -start[..., 1:]), dim=-1)
@@ -76,10 +79,7 @@ def shortest_rotation_update(start: torch.Tensor, goal: torch.Tensor) -> torch.T
 def apply_pose_update(action: torch.Tensor, update: torch.Tensor) -> torch.Tensor:
     """Add translation and grip, and compose the rotation with the current orientation."""
     position = action[..., XYZ] + update[..., XYZ]
-    rotation_step = rotation_update_to_quaternion(update[..., ROTATION_UPDATE])
-    orientation = multiply_quaternions(action[..., QUATERNION], rotation_step)
-    # Remove numerical drift from repeated quaternion products during integration.
-    orientation = nn.functional.normalize(orientation, dim=-1)
+    orientation = quat_exp(action[..., QUATERNION], update[..., ROTATION_UPDATE])
     grip = action[..., COMMAND_GRIP] + update[..., UPDATE_GRIP]
     return torch.cat((position, orientation, grip), dim=-1)
 
@@ -87,7 +87,7 @@ def apply_pose_update(action: torch.Tensor, update: torch.Tensor) -> torch.Tenso
 def pose_update_between(start: torch.Tensor, goal: torch.Tensor) -> torch.Tensor:
     """Find the seven-component update that moves one action to another."""
     translation = goal[..., XYZ] - start[..., XYZ]
-    rotation = shortest_rotation_update(start[..., QUATERNION], goal[..., QUATERNION])
+    rotation = quat_log(start[..., QUATERNION], goal[..., QUATERNION])
     grip_change = goal[..., COMMAND_GRIP] - start[..., COMMAND_GRIP]
     return torch.cat((translation, rotation, grip_change), dim=-1)
 
