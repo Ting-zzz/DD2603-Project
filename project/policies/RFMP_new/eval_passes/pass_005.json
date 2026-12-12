@@ -1,0 +1,246 @@
+{
+  "success_rate": 0.7333333333333333,
+  "dataset": "datasets/insertion_container",
+  "runs": {
+    "demo 0": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.174,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0216,
+      "run": "logs/PolicyController/run_601"
+    },
+    "demo 1": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.174,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.042,
+      "run": "logs/PolicyController/run_602"
+    },
+    "demo 2": {
+      "rod_inside": false,
+      "insertion_depth_m": 0.2208,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": false,
+      "distance_to_demo_end_m": 0.0511,
+      "run": "logs/PolicyController/run_603"
+    },
+    "demo 3": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.174,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.033,
+      "run": "logs/PolicyController/run_604"
+    },
+    "demo 4": {
+      "rod_inside": false,
+      "insertion_depth_m": 0.1324,
+      "rod_free_at_end": false,
+      "rod_inside_and_free": false,
+      "distance_to_demo_end_m": 0.025,
+      "run": "logs/PolicyController/run_605"
+    },
+    "demo 5": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.174,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0194,
+      "run": "logs/PolicyController/run_606"
+    },
+    "demo 6": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.174,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0453,
+      "run": "logs/PolicyController/run_607"
+    },
+    "demo 7": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.174,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0195,
+      "run": "logs/PolicyController/run_608"
+    },
+    "demo 8": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.174,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0352,
+      "run": "logs/PolicyController/run_609"
+    },
+    "demo 9": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.174,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0145,
+      "run": "logs/PolicyController/run_610"
+    },
+    "demo 10": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.1739,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.017,
+      "run": "logs/PolicyController/run_611"
+    },
+    "demo 11": {
+      "rod_inside": false,
+      "insertion_depth_m": 0.1636,
+      "rod_free_at_end": false,
+      "rod_inside_and_free": false,
+      "distance_to_demo_end_m": 0.2182,
+      "run": "logs/PolicyController/run_612"
+    },
+    "demo 12": {
+      "rod_inside": false,
+      "insertion_depth_m": 0.0176,
+      "rod_free_at_end": false,
+      "rod_inside_and_free": false,
+      "distance_to_demo_end_m": 0.0301,
+      "run": "logs/PolicyController/run_613"
+    },
+    "demo 13": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.1741,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0331,
+      "run": "logs/PolicyController/run_614"
+    },
+    "demo 14": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.174,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0208,
+      "run": "logs/PolicyController/run_615"
+    },
+    "demo 15": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.174,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0072,
+      "run": "logs/PolicyController/run_616"
+    },
+    "demo 16": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.174,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0459,
+      "run": "logs/PolicyController/run_617"
+    },
+    "demo 17": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.1739,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0144,
+      "run": "logs/PolicyController/run_618"
+    },
+    "demo 18": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.174,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0364,
+      "run": "logs/PolicyController/run_619"
+    },
+    "demo 19": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.174,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0342,
+      "run": "logs/PolicyController/run_620"
+    },
+    "demo 20": {
+      "rod_inside": false,
+      "insertion_depth_m": 0.0638,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": false,
+      "distance_to_demo_end_m": 0.0267,
+      "run": "logs/PolicyController/run_621"
+    },
+    "demo 21": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.174,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0273,
+      "run": "logs/PolicyController/run_622"
+    },
+    "demo 22": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.0472,
+      "rod_free_at_end": false,
+      "rod_inside_and_free": false,
+      "distance_to_demo_end_m": 0.0315,
+      "run": "logs/PolicyController/run_623"
+    },
+    "demo 23": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.174,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0236,
+      "run": "logs/PolicyController/run_624"
+    },
+    "demo 24": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.174,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0102,
+      "run": "logs/PolicyController/run_625"
+    },
+    "demo 25": {
+      "rod_inside": false,
+      "insertion_depth_m": -0.2124,
+      "rod_free_at_end": false,
+      "rod_inside_and_free": false,
+      "distance_to_demo_end_m": 0.3021,
+      "run": "logs/PolicyController/run_626"
+    },
+    "demo 26": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.174,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0277,
+      "run": "logs/PolicyController/run_627"
+    },
+    "demo 27": {
+      "rod_inside": false,
+      "insertion_depth_m": 0.2637,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": false,
+      "distance_to_demo_end_m": 0.0588,
+      "run": "logs/PolicyController/run_628"
+    },
+    "demo 28": {
+      "rod_inside": false,
+      "insertion_depth_m": -0.0405,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": false,
+      "distance_to_demo_end_m": 0.0528,
+      "run": "logs/PolicyController/run_629"
+    },
+    "demo 29": {
+      "rod_inside": true,
+      "insertion_depth_m": 0.174,
+      "rod_free_at_end": true,
+      "rod_inside_and_free": true,
+      "distance_to_demo_end_m": 0.0293,
+      "run": "logs/PolicyController/run_630"
+    }
+  }
+}
