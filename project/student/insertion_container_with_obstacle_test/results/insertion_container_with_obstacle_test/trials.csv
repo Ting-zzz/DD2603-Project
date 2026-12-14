@@ -1,0 +1,281 @@
+policy,pass_number,start_id,theta_deg,anchor_demo,success,rod_inside,rod_free_at_end,safety_stop,stop_reason,position_error_m,theta_e_deg,insertion_depth_m,wrist_samples,max_ee_step_m,max_ee_rotation_step_deg,source_run,obstacle_displacement_m
+EFMP,1,0,30,14,0,0,0,0,,0.1039,38.51351967863836,,800,0.0625,18.75,logs/PolicyController/run_569,0.0001
+EFMP,1,1,90,14,0,0,0,1,safety stop: left: end-effector target 0.110 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_570,0.0001
+EFMP,1,2,120,14,0,0,0,1,safety stop: left: end-effector target 0.100 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_571,0.0001
+EFMP,1,3,150,14,0,0,0,1,safety stop: left: end-effector target 0.089 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_572,0.0001
+EFMP,1,4,30,17,1,1,1,0,,0.0479,36.60370186037985,0.1496,472,0.0625,18.75,logs/PolicyController/run_573,0.0001
+EFMP,1,5,90,17,0,0,0,1,safety stop: left: end-effector target 0.087 m away from the current position (max_ee_step: 0.0625),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_574,0.0001
+EFMP,1,6,120,17,0,0,0,1,safety stop: left: end-effector target 0.071 m away from the current position (max_ee_step: 0.0625),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_575,0.0001
+EFMP,1,7,150,17,0,0,0,1,safety stop: left: end-effector target rotated 22.3 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_576,0.0001
+EFMP,1,8,30,10,1,1,1,0,,0.0114,11.195685760468931,0.1498,800,0.0625,18.75,logs/PolicyController/run_577,0.0001
+EFMP,1,9,90,10,0,0,0,1,safety stop: left: end-effector target 0.111 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_578,0.0001
+EFMP,1,10,120,10,0,0,0,1,safety stop: left: end-effector target 0.099 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_579,0.0001
+EFMP,1,11,150,10,0,0,0,1,safety stop: left: end-effector target 0.081 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_580,0.0001
+EFMP,1,12,30,5,1,1,1,0,,0.0215,13.151850413545796,0.1496,490,0.0625,18.75,logs/PolicyController/run_581,0.0001
+EFMP,1,13,90,5,0,0,0,1,safety stop: left: end-effector target 0.096 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_582,0.0001
+EFMP,1,14,120,5,0,0,0,1,safety stop: left: end-effector target 0.095 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_583,0.0001
+EFMP,1,15,150,5,0,0,0,1,safety stop: left: end-effector target rotated 19.7 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_584,0.0001
+EFMP,1,16,30,15,0,0,0,0,,0.0759,31.237625247058677,,800,0.0625,18.75,logs/PolicyController/run_585,0.0001
+EFMP,1,17,90,15,0,0,0,1,safety stop: left: end-effector target 0.116 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_586,0.0001
+EFMP,1,18,120,15,0,0,0,1,safety stop: left: end-effector target 0.094 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_587,0.0001
+EFMP,1,19,150,15,0,0,0,1,safety stop: left: end-effector target 0.091 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_588,0.0001
+EFMP,2,0,30,14,0,0,0,0,,0.1322,34.061948719520444,,751,0.0625,18.75,logs/PolicyController/run_609,0.0001
+EFMP,2,1,90,14,0,0,0,1,safety stop: left: end-effector target 0.108 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_610,0.0001
+EFMP,2,2,120,14,0,0,0,1,safety stop: left: end-effector target 0.095 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_611,0.0001
+EFMP,2,3,150,14,0,0,0,1,safety stop: left: end-effector target 0.079 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_612,0.0001
+EFMP,2,4,30,17,1,1,1,0,,0.0354,23.887405671209347,0.1496,424,0.0625,18.75,logs/PolicyController/run_613,0.0001
+EFMP,2,5,90,17,0,0,0,1,safety stop: left: end-effector target 0.087 m away from the current position (max_ee_step: 0.0625),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_614,0.0001
+EFMP,2,6,120,17,0,0,0,1,safety stop: left: end-effector target 0.068 m away from the current position (max_ee_step: 0.0625),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_615,0.0001
+EFMP,2,7,150,17,0,0,0,1,safety stop: left: end-effector target rotated 22.2 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_616,0.0001
+EFMP,2,8,30,10,1,1,1,0,,0.0285,20.93055009755947,0.1497,430,0.0625,18.75,logs/PolicyController/run_617,0.0001
+EFMP,2,9,90,10,0,0,0,1,safety stop: left: end-effector target 0.114 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_618,0.0001
+EFMP,2,10,120,10,0,0,0,1,safety stop: left: end-effector target 0.110 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_619,0.0001
+EFMP,2,11,150,10,0,0,0,1,safety stop: left: end-effector target 0.100 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_620,0.0001
+EFMP,2,12,30,5,1,1,1,0,,0.0442,33.92474047913671,0.1493,800,0.0625,18.75,logs/PolicyController/run_621,0.0001
+EFMP,2,13,90,5,0,0,0,1,safety stop: left: end-effector target 0.108 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_622,0.0001
+EFMP,2,14,120,5,0,0,0,1,safety stop: left: end-effector target 0.075 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_623,0.0001
+EFMP,2,15,150,5,0,0,0,1,safety stop: left: end-effector target 0.072 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_624,0.0001
+EFMP,2,16,30,15,1,1,1,0,,0.018,10.068037349885621,0.1497,799,0.0625,18.75,logs/PolicyController/run_625,0.0001
+EFMP,2,17,90,15,0,0,0,1,safety stop: left: end-effector target 0.100 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_626,0.0001
+EFMP,2,18,120,15,0,0,0,1,safety stop: left: end-effector target 0.114 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_627,0.0001
+EFMP,2,19,150,15,0,0,0,1,safety stop: left: end-effector target 0.079 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_628,0.0001
+EFMP,3,0,30,14,0,0,0,0,,0.0838,44.81733930192277,,800,0.0625,18.75,logs/PolicyController/run_649,0.0001
+EFMP,3,1,90,14,0,0,0,1,safety stop: left: end-effector target 0.110 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_650,0.0001
+EFMP,3,2,120,14,0,0,0,1,safety stop: left: end-effector target 0.093 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_651,0.0001
+EFMP,3,3,150,14,0,0,0,1,safety stop: left: end-effector target 0.078 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_652,0.0001
+EFMP,3,4,30,17,0,1,0,0,,0.0103,1.4358535025812114,0.0021,685,0.0625,18.75,logs/PolicyController/run_653,0.0001
+EFMP,3,5,90,17,0,0,0,1,safety stop: left: end-effector target 0.083 m away from the current position (max_ee_step: 0.0625),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_654,0.0001
+EFMP,3,6,120,17,0,0,0,1,safety stop: left: end-effector target 0.068 m away from the current position (max_ee_step: 0.0625),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_655,0.0001
+EFMP,3,7,150,17,0,0,0,1,safety stop: left: end-effector target rotated 21.6 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_656,0.0001
+EFMP,3,8,30,10,1,1,1,0,,0.0289,18.677504382104367,0.1496,623,0.0625,18.75,logs/PolicyController/run_657,0.0001
+EFMP,3,9,90,10,0,0,0,1,safety stop: left: end-effector target 0.117 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_658,0.0001
+EFMP,3,10,120,10,0,0,0,1,safety stop: left: end-effector target 0.108 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_659,0.0001
+EFMP,3,11,150,10,0,0,0,1,safety stop: left: end-effector target 0.089 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_660,0.0001
+EFMP,3,12,30,5,1,1,1,0,,0.0481,34.25662563225288,0.1496,570,0.0625,18.75,logs/PolicyController/run_661,0.0001
+EFMP,3,13,90,5,0,0,0,1,safety stop: left: end-effector target 0.100 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_662,0.0001
+EFMP,3,14,120,5,0,0,0,1,safety stop: left: end-effector target 0.090 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_663,0.0001
+EFMP,3,15,150,5,0,0,0,1,safety stop: left: end-effector target 0.069 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_664,0.0001
+EFMP,3,16,30,15,0,0,0,0,,0.1126,26.11984720521942,,799,0.0625,18.75,logs/PolicyController/run_665,0.0001
+EFMP,3,17,90,15,0,0,0,1,safety stop: left: end-effector target 0.104 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_666,0.0001
+EFMP,3,18,120,15,0,0,0,1,safety stop: left: end-effector target 0.104 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_667,0.0001
+EFMP,3,19,150,15,0,0,0,1,safety stop: left: end-effector target 0.095 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_668,0.0001
+EFMP,4,0,30,14,0,0,0,0,,0.0973,30.895922430251876,,798,0.0625,18.75,logs/PolicyController/run_689,0.0001
+EFMP,4,1,90,14,0,0,0,1,safety stop: left: end-effector target 0.107 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_690,0.0001
+EFMP,4,2,120,14,0,0,0,1,safety stop: left: end-effector target 0.093 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_691,0.0001
+EFMP,4,3,150,14,0,0,0,1,safety stop: left: end-effector target 0.073 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_692,0.0001
+EFMP,4,4,30,17,1,1,1,0,,0.0352,25.054609394509125,0.1495,367,0.0625,18.75,logs/PolicyController/run_693,0.0001
+EFMP,4,5,90,17,0,0,0,1,safety stop: left: end-effector target 0.085 m away from the current position (max_ee_step: 0.0625),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_694,0.0001
+EFMP,4,6,120,17,0,0,0,1,safety stop: left: end-effector target 0.071 m away from the current position (max_ee_step: 0.0625),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_695,0.0001
+EFMP,4,7,150,17,0,0,0,1,safety stop: left: end-effector target rotated 21.9 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_696,0.0001
+EFMP,4,8,30,10,1,1,1,0,,0.0264,18.736177255543257,0.1496,509,0.0625,18.75,logs/PolicyController/run_697,0.0001
+EFMP,4,9,90,10,0,0,0,1,safety stop: left: end-effector target 0.111 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_698,0.0001
+EFMP,4,10,120,10,0,0,0,1,safety stop: left: end-effector target 0.112 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_699,0.0001
+EFMP,4,11,150,10,0,0,0,1,safety stop: left: end-effector target 0.081 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_700,0.0001
+EFMP,4,12,30,5,1,1,1,0,,0.0184,12.312520921431895,0.1496,393,0.0625,18.75,logs/PolicyController/run_701,0.0001
+EFMP,4,13,90,5,0,0,0,1,safety stop: left: end-effector target 0.100 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_702,0.0001
+EFMP,4,14,120,5,0,0,0,1,safety stop: left: end-effector target 0.084 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_703,0.0001
+EFMP,4,15,150,5,0,0,0,1,safety stop: left: end-effector target rotated 19.7 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_704,0.0001
+EFMP,4,16,30,15,0,0,0,0,,0.1032,28.934736371596454,,800,0.0625,18.75,logs/PolicyController/run_705,0.0001
+EFMP,4,17,90,15,0,0,0,1,safety stop: left: end-effector target 0.108 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_706,0.0001
+EFMP,4,18,120,15,0,0,0,1,safety stop: left: end-effector target 0.109 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_707,0.0001
+EFMP,4,19,150,15,0,0,0,1,safety stop: left: end-effector target 0.078 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_708,0.0001
+EFMP,5,0,30,14,0,0,0,0,,0.0995,37.39444144491714,,799,0.0625,18.75,logs/PolicyController/run_729,0.0001
+EFMP,5,1,90,14,0,0,0,1,safety stop: left: end-effector target 0.104 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_730,0.0001
+EFMP,5,2,120,14,0,0,0,1,safety stop: left: end-effector target 0.112 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_731,0.0001
+EFMP,5,3,150,14,0,0,0,1,safety stop: left: end-effector target 0.078 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_732,0.0001
+EFMP,5,4,30,17,1,1,1,0,,0.0531,36.09080376246185,0.1496,483,0.0625,18.75,logs/PolicyController/run_733,0.0001
+EFMP,5,5,90,17,0,0,0,1,safety stop: left: end-effector target 0.087 m away from the current position (max_ee_step: 0.0625),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_734,0.0001
+EFMP,5,6,120,17,0,0,0,1,safety stop: left: end-effector target 0.070 m away from the current position (max_ee_step: 0.0625),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_735,0.0001
+EFMP,5,7,150,17,0,0,0,1,safety stop: left: end-effector target rotated 21.7 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_736,0.0001
+EFMP,5,8,30,10,1,1,1,0,,0.0134,9.263181598750416,0.1496,436,0.0625,18.75,logs/PolicyController/run_737,0.0001
+EFMP,5,9,90,10,0,0,0,1,safety stop: left: end-effector target 0.121 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_738,0.0001
+EFMP,5,10,120,10,0,0,0,1,safety stop: left: end-effector target 0.103 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_739,0.0001
+EFMP,5,11,150,10,0,0,0,1,safety stop: left: end-effector target 0.089 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_740,0.0001
+EFMP,5,12,30,5,1,1,1,0,,0.0168,7.29595904045637,0.1497,516,0.0625,18.75,logs/PolicyController/run_741,0.0001
+EFMP,5,13,90,5,0,0,0,1,safety stop: left: end-effector target 0.094 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_742,0.0001
+EFMP,5,14,120,5,0,0,0,1,safety stop: left: end-effector target 0.075 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_743,0.0001
+EFMP,5,15,150,5,0,0,0,1,safety stop: left: end-effector target 0.071 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_744,0.0001
+EFMP,5,16,30,15,0,1,0,0,,0.0213,10.173233283847239,0.0043,614,0.0625,18.75,logs/PolicyController/run_745,0.0001
+EFMP,5,17,90,15,0,0,0,1,safety stop: left: end-effector target 0.106 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_746,0.0001
+EFMP,5,18,120,15,0,0,0,1,safety stop: left: end-effector target 0.092 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_747,0.0001
+EFMP,5,19,150,15,0,0,0,1,safety stop: left: end-effector target 0.078 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_748,0.0001
+EFMP,6,0,30,14,0,0,0,0,,0.1243,30.583386772373125,,800,0.0625,18.75,logs/PolicyController/run_769,0.0001
+EFMP,6,1,90,14,0,0,0,1,safety stop: left: end-effector target 0.107 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_770,0.0001
+EFMP,6,2,120,14,0,0,0,1,safety stop: left: end-effector target 0.099 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_771,0.0001
+EFMP,6,3,150,14,0,0,0,1,safety stop: left: end-effector target 0.097 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_772,0.0001
+EFMP,6,4,30,17,1,1,1,0,,0.0244,17.73657145642751,0.1494,565,0.0625,18.75,logs/PolicyController/run_773,0.0001
+EFMP,6,5,90,17,0,0,0,1,safety stop: left: end-effector target 0.077 m away from the current position (max_ee_step: 0.0625),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_774,0.0001
+EFMP,6,6,120,17,0,0,0,1,safety stop: left: end-effector target 0.076 m away from the current position (max_ee_step: 0.0625),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_775,0.0001
+EFMP,6,7,150,17,0,0,0,1,safety stop: left: end-effector target rotated 22.2 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_776,0.0001
+EFMP,6,8,30,10,1,1,1,0,,0.0316,20.492852723477718,0.1496,406,0.0625,18.75,logs/PolicyController/run_777,0.0001
+EFMP,6,9,90,10,0,0,0,1,safety stop: left: end-effector target 0.109 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_778,0.0001
+EFMP,6,10,120,10,0,0,0,1,safety stop: left: end-effector target 0.092 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_779,0.0001
+EFMP,6,11,150,10,0,0,0,1,safety stop: left: end-effector target 0.078 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_780,0.0001
+EFMP,6,12,30,5,0,0,0,0,,0.1018,46.229728613585365,,800,0.0625,18.75,logs/PolicyController/run_781,0.0001
+EFMP,6,13,90,5,0,0,0,1,safety stop: left: end-effector target 0.096 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_782,0.0001
+EFMP,6,14,120,5,0,0,0,1,safety stop: left: end-effector target 0.081 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_783,0.0001
+EFMP,6,15,150,5,0,0,0,1,safety stop: left: end-effector target 0.066 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_784,0.0001
+EFMP,6,16,30,15,0,0,0,0,,0.1052,28.772835325859358,,800,0.0625,18.75,logs/PolicyController/run_785,0.0001
+EFMP,6,17,90,15,0,0,0,1,safety stop: left: end-effector target 0.113 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_786,0.0001
+EFMP,6,18,120,15,0,0,0,1,safety stop: left: end-effector target 0.097 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_787,0.0001
+EFMP,6,19,150,15,0,0,0,1,safety stop: left: end-effector target 0.078 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_788,0.0001
+EFMP,7,0,30,14,0,0,0,0,,0.0968,28.513871485934537,,800,0.0625,18.75,logs/PolicyController/run_809,0.0001
+EFMP,7,1,90,14,0,0,0,1,safety stop: left: end-effector target 0.111 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_810,0.0001
+EFMP,7,2,120,14,0,0,0,1,safety stop: left: end-effector target 0.095 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_811,0.0001
+EFMP,7,3,150,14,0,0,0,1,safety stop: left: end-effector target 0.072 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_812,0.0001
+EFMP,7,4,30,17,1,1,1,0,,0.024,17.723409781474697,0.1492,416,0.0625,18.75,logs/PolicyController/run_813,0.0001
+EFMP,7,5,90,17,0,0,0,1,safety stop: left: end-effector target 0.083 m away from the current position (max_ee_step: 0.0625),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_814,0.0001
+EFMP,7,6,120,17,0,0,0,1,safety stop: left: end-effector target 0.077 m away from the current position (max_ee_step: 0.0625),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_815,0.0001
+EFMP,7,7,150,17,0,0,0,1,safety stop: left: end-effector target rotated 22.1 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_816,0.0001
+EFMP,7,8,30,10,1,1,1,0,,0.0282,17.36386029413383,0.1493,347,0.0625,18.75,logs/PolicyController/run_817,0.0001
+EFMP,7,9,90,10,0,0,0,1,safety stop: left: end-effector target 0.123 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_818,0.0001
+EFMP,7,10,120,10,0,0,0,1,safety stop: left: end-effector target 0.100 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_819,0.0001
+EFMP,7,11,150,10,0,0,0,1,safety stop: left: end-effector target 0.082 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_820,0.0001
+EFMP,7,12,30,5,0,0,0,0,,0.1001,39.77822152366394,,800,0.0625,18.75,logs/PolicyController/run_821,0.0001
+EFMP,7,13,90,5,0,0,0,1,safety stop: left: end-effector target 0.093 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_822,0.0001
+EFMP,7,14,120,5,0,0,0,1,safety stop: left: end-effector target 0.081 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_823,0.0001
+EFMP,7,15,150,5,0,0,0,1,safety stop: left: end-effector target 0.067 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_824,0.0001
+EFMP,7,16,30,15,0,0,0,0,,0.0306,15.45973443965316,,800,0.0625,18.75,logs/PolicyController/run_825,0.0001
+EFMP,7,17,90,15,0,0,0,1,safety stop: left: end-effector target 0.102 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_826,0.0001
+EFMP,7,18,120,15,0,0,0,1,safety stop: left: end-effector target 0.101 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_827,0.0001
+EFMP,7,19,150,15,0,0,0,1,safety stop: left: end-effector target 0.074 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_828,0.0001
+RFMP,1,0,30,14,1,1,1,0,,0.0373,18.682448917314918,0.1494,641,0.0625,18.75,logs/PolicyController/run_589,0.0001
+RFMP,1,1,90,14,0,0,0,1,safety stop: left: end-effector target 0.087 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_590,0.0001
+RFMP,1,2,120,14,0,0,0,1,safety stop: left: end-effector target 0.078 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_591,0.0001
+RFMP,1,3,150,14,0,0,0,1,safety stop: left: end-effector target rotated 26.7 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_592,0.0001
+RFMP,1,4,30,17,1,1,1,0,,0.0202,11.936363981149228,0.1491,294,0.0625,18.75,logs/PolicyController/run_593,0.0001
+RFMP,1,5,90,17,0,0,0,1,safety stop: left: end-effector target rotated 24.5 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_594,0.0001
+RFMP,1,6,120,17,0,0,0,1,safety stop: left: end-effector target rotated 28.3 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_595,0.0001
+RFMP,1,7,150,17,0,0,0,1,safety stop: left: end-effector target rotated 26.1 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_596,0.0001
+RFMP,1,8,30,10,1,1,1,0,,0.0292,11.225080960813019,0.1498,254,0.0625,18.75,logs/PolicyController/run_597,0.0001
+RFMP,1,9,90,10,0,0,0,1,safety stop: left: end-effector target 0.086 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_598,0.0001
+RFMP,1,10,120,10,0,0,0,1,safety stop: left: end-effector target 0.072 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_599,0.0001
+RFMP,1,11,150,10,0,0,0,1,safety stop: left: end-effector target 0.069 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_600,0.0001
+RFMP,1,12,30,5,1,1,1,0,,0.0357,18.904913971810835,0.1494,264,0.0625,18.75,logs/PolicyController/run_601,0.0001
+RFMP,1,13,90,5,0,0,0,1,safety stop: left: end-effector target 0.072 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_602,0.0001
+RFMP,1,14,120,5,0,0,0,1,safety stop: left: end-effector target 0.066 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_603,0.0001
+RFMP,1,15,150,5,0,0,0,1,safety stop: left: end-effector target rotated 27.5 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_604,0.0001
+RFMP,1,16,30,15,1,1,1,0,,0.0363,3.952613901008229,0.1492,428,0.0625,18.75,logs/PolicyController/run_605,0.0001
+RFMP,1,17,90,15,0,0,0,1,safety stop: left: end-effector target 0.076 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_606,0.0001
+RFMP,1,18,120,15,0,0,0,1,safety stop: left: end-effector target 0.075 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_607,0.0001
+RFMP,1,19,150,15,0,0,0,1,safety stop: left: end-effector target rotated 29.8 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_608,0.0001
+RFMP,2,0,30,14,1,1,1,0,,0.0151,2.342978545413428,0.1489,300,0.0625,18.75,logs/PolicyController/run_629,0.0001
+RFMP,2,1,90,14,0,0,0,1,safety stop: left: end-effector target 0.078 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_630,0.0001
+RFMP,2,2,120,14,0,0,0,1,safety stop: left: end-effector target 0.070 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_631,0.0001
+RFMP,2,3,150,14,0,0,0,1,safety stop: left: end-effector target 0.065 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_632,0.0001
+RFMP,2,4,30,17,0,1,0,0,,0.0181,10.275562889415504,0.0076,289,0.0625,18.75,logs/PolicyController/run_633,0.0001
+RFMP,2,5,90,17,0,0,0,1,safety stop: left: end-effector target rotated 26.7 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_634,0.0001
+RFMP,2,6,120,17,0,0,0,1,safety stop: left: end-effector target 0.064 m away from the current position (max_ee_step: 0.0625),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_635,0.0001
+RFMP,2,7,150,17,0,0,0,1,safety stop: left: end-effector target rotated 28.4 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_636,0.0001
+RFMP,2,8,30,10,1,1,1,0,,0.0282,14.399981246902366,0.1496,314,0.0625,18.75,logs/PolicyController/run_637,0.0001
+RFMP,2,9,90,10,0,0,0,1,safety stop: left: end-effector target 0.091 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_638,0.0001
+RFMP,2,10,120,10,0,0,0,1,safety stop: left: end-effector target 0.093 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_639,0.0001
+RFMP,2,11,150,10,0,0,0,1,safety stop: left: end-effector target 0.078 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_640,0.0001
+RFMP,2,12,30,5,0,0,1,0,,0.0355,21.377636178415766,,274,0.0625,18.75,logs/PolicyController/run_641,0.0001
+RFMP,2,13,90,5,0,0,0,1,safety stop: left: end-effector target 0.071 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_642,0.0001
+RFMP,2,14,120,5,0,0,0,1,safety stop: left: end-effector target 0.066 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_643,0.0001
+RFMP,2,15,150,5,0,0,0,1,safety stop: left: end-effector target rotated 25.1 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_644,0.0001
+RFMP,2,16,30,15,1,1,1,0,,0.0309,3.5038544990626614,0.1489,441,0.0625,18.75,logs/PolicyController/run_645,0.0001
+RFMP,2,17,90,15,0,0,0,1,safety stop: left: end-effector target 0.083 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_646,0.0001
+RFMP,2,18,120,15,0,0,0,1,safety stop: left: end-effector target 0.094 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_647,0.0001
+RFMP,2,19,150,15,0,0,0,1,safety stop: left: end-effector target 0.064 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_648,0.0001
+RFMP,3,0,30,14,1,1,1,0,,0.0193,13.244960721810967,0.1492,291,0.0625,18.75,logs/PolicyController/run_669,0.0001
+RFMP,3,1,90,14,0,0,0,1,safety stop: left: end-effector target 0.082 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_670,0.0001
+RFMP,3,2,120,14,0,0,0,1,safety stop: left: end-effector target 0.075 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_671,0.0001
+RFMP,3,3,150,14,0,0,0,1,safety stop: left: end-effector target 0.071 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_672,0.0001
+RFMP,3,4,30,17,1,1,1,0,,0.0156,7.32394007772314,0.1493,352,0.0625,18.75,logs/PolicyController/run_673,0.0001
+RFMP,3,5,90,17,0,0,0,1,safety stop: left: end-effector target rotated 23.4 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_674,0.0001
+RFMP,3,6,120,17,0,0,0,1,safety stop: left: end-effector target rotated 27.5 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_675,0.0001
+RFMP,3,7,150,17,0,0,0,1,safety stop: left: end-effector target rotated 25.8 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_676,0.0001
+RFMP,3,8,30,10,1,1,1,0,,0.0299,10.675402234886569,0.1495,255,0.0625,18.75,logs/PolicyController/run_677,0.0001
+RFMP,3,9,90,10,0,0,0,1,safety stop: left: end-effector target 0.089 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_678,0.0001
+RFMP,3,10,120,10,0,0,0,1,safety stop: left: end-effector target 0.081 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_679,0.0001
+RFMP,3,11,150,10,0,0,0,1,safety stop: left: end-effector target 0.069 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_680,0.0001
+RFMP,3,12,30,5,1,1,1,0,,0.0225,6.137881155980074,0.1492,372,0.0625,18.75,logs/PolicyController/run_681,0.0001
+RFMP,3,13,90,5,0,0,0,1,safety stop: left: end-effector target 0.073 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_682,0.0001
+RFMP,3,14,120,5,0,0,0,1,safety stop: left: end-effector target rotated 26.0 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_683,0.0001
+RFMP,3,15,150,5,0,0,0,1,safety stop: left: end-effector target rotated 28.5 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_684,0.0001
+RFMP,3,16,30,15,1,1,1,0,,0.0264,9.829933318876082,0.149,471,0.0625,18.75,logs/PolicyController/run_685,0.0001
+RFMP,3,17,90,15,0,0,0,1,safety stop: left: end-effector target 0.085 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_686,0.0001
+RFMP,3,18,120,15,0,0,0,1,safety stop: left: end-effector target 0.068 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_687,0.0001
+RFMP,3,19,150,15,0,0,0,1,safety stop: left: end-effector target 0.065 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_688,0.0001
+RFMP,4,0,30,14,1,1,1,0,,0.0125,7.3865658901216715,0.1495,297,0.0625,18.75,logs/PolicyController/run_709,0.0001
+RFMP,4,1,90,14,0,0,0,1,safety stop: left: end-effector target 0.094 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_710,0.0001
+RFMP,4,2,120,14,0,0,0,1,safety stop: left: end-effector target 0.076 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_711,0.0001
+RFMP,4,3,150,14,0,0,0,1,safety stop: left: end-effector target 0.063 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_712,0.0001
+RFMP,4,4,30,17,1,1,1,0,,0.0215,10.671986035848489,0.1489,375,0.0625,18.75,logs/PolicyController/run_713,0.0001
+RFMP,4,5,90,17,0,0,0,1,safety stop: left: end-effector target rotated 28.3 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_714,0.0001
+RFMP,4,6,120,17,0,0,0,1,safety stop: left: end-effector target rotated 28.0 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_715,0.0001
+RFMP,4,7,150,17,0,0,0,1,safety stop: left: end-effector target rotated 25.6 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_716,0.0001
+RFMP,4,8,30,10,1,1,1,0,,0.024,17.055916523924296,0.1494,310,0.0625,18.75,logs/PolicyController/run_717,0.0001
+RFMP,4,9,90,10,0,0,0,1,safety stop: left: end-effector target 0.090 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_718,0.0001
+RFMP,4,10,120,10,0,0,0,1,safety stop: left: end-effector target 0.099 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_719,0.0001
+RFMP,4,11,150,10,0,0,0,1,safety stop: left: end-effector target 0.069 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_720,0.0001
+RFMP,4,12,30,5,0,0,1,0,,0.0321,16.656892455866068,,258,0.0625,18.75,logs/PolicyController/run_721,0.0001
+RFMP,4,13,90,5,0,0,0,1,safety stop: left: end-effector target 0.080 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_722,0.0001
+RFMP,4,14,120,5,0,0,0,1,safety stop: left: end-effector target rotated 23.0 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_723,0.0001
+RFMP,4,15,150,5,0,0,0,1,safety stop: left: end-effector target rotated 27.5 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_724,0.0001
+RFMP,4,16,30,15,0,1,0,0,,0.0374,3.82305528036713,0.0088,641,0.0625,18.75,logs/PolicyController/run_725,0.0001
+RFMP,4,17,90,15,0,0,0,1,safety stop: left: end-effector target 0.089 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_726,0.0001
+RFMP,4,18,120,15,0,0,0,1,safety stop: left: end-effector target 0.077 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_727,0.0001
+RFMP,4,19,150,15,0,0,0,1,safety stop: left: end-effector target rotated 26.0 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_728,0.0001
+RFMP,5,0,30,14,1,1,1,0,,0.0127,4.510719686623764,0.1489,262,0.0625,18.75,logs/PolicyController/run_749,0.0001
+RFMP,5,1,90,14,0,0,0,1,safety stop: left: end-effector target 0.084 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_750,0.0001
+RFMP,5,2,120,14,0,0,0,1,safety stop: left: end-effector target 0.070 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_751,0.0001
+RFMP,5,3,150,14,0,0,0,1,safety stop: left: end-effector target rotated 26.4 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_752,0.0001
+RFMP,5,4,30,17,1,1,1,0,,0.019,9.666805518945889,0.1493,323,0.0625,18.75,logs/PolicyController/run_753,0.0001
+RFMP,5,5,90,17,0,0,0,1,safety stop: left: end-effector target rotated 23.8 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_754,0.0001
+RFMP,5,6,120,17,0,0,0,1,safety stop: left: end-effector target rotated 20.2 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_755,0.0001
+RFMP,5,7,150,17,0,0,0,1,safety stop: left: end-effector target rotated 27.0 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_756,0.0001
+RFMP,5,8,30,10,1,1,1,0,,0.0296,11.658530779525188,0.1495,308,0.0625,18.75,logs/PolicyController/run_757,0.0001
+RFMP,5,9,90,10,0,0,0,1,safety stop: left: end-effector target 0.092 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_758,0.0001
+RFMP,5,10,120,10,0,0,0,1,safety stop: left: end-effector target 0.081 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_759,0.0001
+RFMP,5,11,150,10,0,0,0,1,safety stop: left: end-effector target 0.063 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_760,0.0001
+RFMP,5,12,30,5,0,0,1,0,,0.0214,16.31655574174252,,305,0.0625,18.75,logs/PolicyController/run_761,0.0001
+RFMP,5,13,90,5,0,0,0,1,safety stop: left: end-effector target 0.076 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_762,0.0001
+RFMP,5,14,120,5,0,0,0,1,safety stop: left: end-effector target rotated 25.4 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_763,0.0001
+RFMP,5,15,150,5,0,0,0,1,safety stop: left: end-effector target rotated 25.1 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_764,0.0001
+RFMP,5,16,30,15,1,1,1,0,,0.0284,6.750272496495502,0.1488,365,0.0625,18.75,logs/PolicyController/run_765,0.0001
+RFMP,5,17,90,15,0,0,0,1,safety stop: left: end-effector target 0.091 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_766,0.0001
+RFMP,5,18,120,15,0,0,0,1,safety stop: left: end-effector target 0.077 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_767,0.0001
+RFMP,5,19,150,15,0,0,0,1,safety stop: left: end-effector target 0.072 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_768,0.0001
+RFMP,6,0,30,14,0,0,0,0,,0.0439,9.488098315094604,,471,0.0625,18.75,logs/PolicyController/run_789,0.0001
+RFMP,6,1,90,14,0,0,0,1,safety stop: left: end-effector target 0.074 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_790,0.0001
+RFMP,6,2,120,14,0,0,0,1,safety stop: left: end-effector target 0.075 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_791,0.0001
+RFMP,6,3,150,14,0,0,0,1,safety stop: left: end-effector target rotated 23.8 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_792,0.0001
+RFMP,6,4,30,17,1,1,1,0,,0.0227,11.054989955806496,0.1496,308,0.0625,18.75,logs/PolicyController/run_793,0.0001
+RFMP,6,5,90,17,0,0,0,1,safety stop: left: end-effector target 0.065 m away from the current position (max_ee_step: 0.0625),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_794,0.0001
+RFMP,6,6,120,17,0,0,0,1,safety stop: left: end-effector target rotated 27.5 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_795,0.0001
+RFMP,6,7,150,17,0,0,0,1,safety stop: left: end-effector target rotated 27.8 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_796,0.0001
+RFMP,6,8,30,10,1,1,1,0,,0.0288,11.651042081407528,0.1489,321,0.0625,18.75,logs/PolicyController/run_797,0.0001
+RFMP,6,9,90,10,0,0,0,1,safety stop: left: end-effector target 0.093 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_798,0.0001
+RFMP,6,10,120,10,0,0,0,1,safety stop: left: end-effector target 0.078 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_799,0.0001
+RFMP,6,11,150,10,0,0,0,1,safety stop: left: end-effector target 0.071 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_800,0.0001
+RFMP,6,12,30,5,1,1,1,0,,0.0243,12.994219713359135,0.1488,468,0.0625,18.75,logs/PolicyController/run_801,0.0001
+RFMP,6,13,90,5,0,0,0,1,safety stop: left: end-effector target 0.079 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_802,0.0001
+RFMP,6,14,120,5,0,0,0,1,safety stop: left: end-effector target rotated 28.1 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_803,0.0001
+RFMP,6,15,150,5,0,0,0,1,safety stop: left: end-effector target rotated 27.7 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_804,0.0001
+RFMP,6,16,30,15,1,1,1,0,,0.0074,1.3430246766048557,0.1495,362,0.0625,18.75,logs/PolicyController/run_805,0.0001
+RFMP,6,17,90,15,0,0,0,1,safety stop: left: end-effector target 0.099 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_806,0.0001
+RFMP,6,18,120,15,0,0,0,1,safety stop: left: end-effector target 0.078 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_807,0.0001
+RFMP,6,19,150,15,0,0,0,1,safety stop: left: end-effector target rotated 25.5 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_808,0.0001
+RFMP,7,0,30,14,1,1,1,0,,0.0095,1.150873056494626,0.1494,258,0.0625,18.75,logs/PolicyController/run_829,0.0001
+RFMP,7,1,90,14,0,0,0,1,safety stop: left: end-effector target 0.076 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_830,0.0001
+RFMP,7,2,120,14,0,0,0,1,safety stop: left: end-effector target 0.079 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_831,0.0001
+RFMP,7,3,150,14,0,0,0,1,safety stop: left: end-effector target 0.063 m away from the current position (max_ee_step: 0.0625),0.3675,,,0,0.0625,18.75,logs/PolicyController/run_832,0.0001
+RFMP,7,4,30,17,0,1,0,0,,0.0274,15.756471084389997,0.0205,330,0.0625,18.75,logs/PolicyController/run_833,0.0001
+RFMP,7,5,90,17,0,0,0,1,safety stop: left: end-effector target 0.064 m away from the current position (max_ee_step: 0.0625),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_834,0.0001
+RFMP,7,6,120,17,0,0,0,1,safety stop: left: end-effector target rotated 28.2 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_835,0.0001
+RFMP,7,7,150,17,0,0,0,1,safety stop: left: end-effector target rotated 29.2 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3678,,,0,0.0625,18.75,logs/PolicyController/run_836,0.0001
+RFMP,7,8,30,10,1,1,1,0,,0.0053,1.4030443377728854,0.1496,371,0.0625,18.75,logs/PolicyController/run_837,0.0001
+RFMP,7,9,90,10,0,0,0,1,safety stop: left: end-effector target 0.094 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_838,0.0001
+RFMP,7,10,120,10,0,0,0,1,safety stop: left: end-effector target 0.085 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_839,0.0001
+RFMP,7,11,150,10,0,0,0,1,safety stop: left: end-effector target 0.080 m away from the current position (max_ee_step: 0.0625),0.4,,,0,0.0625,18.75,logs/PolicyController/run_840,0.0001
+RFMP,7,12,30,5,1,1,1,0,,0.0174,10.895019862180193,0.149,385,0.0625,18.75,logs/PolicyController/run_841,0.0001
+RFMP,7,13,90,5,0,0,0,1,safety stop: left: end-effector target 0.070 m away from the current position (max_ee_step: 0.0625),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_842,0.0001
+RFMP,7,14,120,5,0,0,0,1,safety stop: left: end-effector target rotated 24.6 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_843,0.0001
+RFMP,7,15,150,5,0,0,0,1,safety stop: left: end-effector target rotated 26.7 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.3785,,,0,0.0625,18.75,logs/PolicyController/run_844,0.0001
+RFMP,7,16,30,15,1,1,1,0,,0.0297,5.437578275446556,0.1491,538,0.0625,18.75,logs/PolicyController/run_845,0.0001
+RFMP,7,17,90,15,0,0,0,1,safety stop: left: end-effector target 0.088 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_846,0.0001
+RFMP,7,18,120,15,0,0,0,1,safety stop: left: end-effector target 0.069 m away from the current position (max_ee_step: 0.0625),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_847,0.0001
+RFMP,7,19,150,15,0,0,0,1,safety stop: left: end-effector target rotated 26.9 deg away from the current orientation (max_ee_rotation_step_deg: 18.8),0.4018,,,0,0.0625,18.75,logs/PolicyController/run_848,0.0001

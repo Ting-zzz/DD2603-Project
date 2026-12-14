@@ -4,20 +4,20 @@ From the project/ directory, with the course env:
 
   # Figures from the JSON you already have (no simulator):
   python student/visualize_evaluation.py plot \\
-      --json policies/RFMP/sim_evaluation.json
+      --json policies/RFMP_insertion_fixed_container_pose/sim_evaluation.json
 
   # Compare EFMP vs RFMP:
   python student/visualize_evaluation.py plot \\
-      --json policies/RFMP/sim_evaluation.json \\
-      --json-b policies/EFMP/sim_evaluation.json --label-b EFMP
+      --json policies/RFMP_insertion_fixed_container_pose/sim_evaluation.json \\
+      --json-b policies/EFMP_insertion_fixed_container_pose/sim_evaluation.json --label-b EFMP
 
   # Repeat closed-loop eval and average (needs rby1-sim in another terminal).
   # 7 passes × 15 demos ≈ 105 runs:
   python student/visualize_evaluation.py repeat --passes 7 \\
-      --checkpoint policies/RFMP/checkpoints/best.pt --duration 40
+      --checkpoint policies/RFMP_insertion_fixed_container_pose/checkpoints/best.pt --duration 40
 
   python student/visualize_evaluation.py plot \\
-      --json policies/RFMP/sim_evaluation_repeats.json
+      --json policies/RFMP_insertion_fixed_container_pose/sim_evaluation_repeats.json
 """
 
 from __future__ import annotations
@@ -381,7 +381,7 @@ def main():
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("plot", help="Figures from an existing sim_evaluation.json")
-    p.add_argument("--json", default="policies/RFMP/sim_evaluation.json")
+    p.add_argument("--json", default="policies/RFMP_insertion_fixed_container_pose/sim_evaluation.json")
     p.add_argument("--json-b", default=None, help="optional second JSON (e.g. EFMP) for success bars")
     p.add_argument("--out", default=None)
     p.add_argument("--name", default=None)
@@ -390,7 +390,7 @@ def main():
     p.set_defaults(func=cmd_plot)
 
     r = sub.add_parser("repeat", help="Re-run evaluate --demos all several times and average")
-    r.add_argument("--checkpoint", default="policies/RFMP/checkpoints/best.pt")
+    r.add_argument("--checkpoint", default="policies/RFMP_insertion_fixed_container_pose/checkpoints/best.pt")
     r.add_argument("--dataset", default=None)
     r.add_argument("--duration", type=float, default=40.0)
     r.add_argument("--passes", type=int, default=7, help="full sweeps over all demos (7×15≈105)")
@@ -405,8 +405,8 @@ def main():
         "--checkpoint",
         nargs="+",
         default=[
-            "policies/EFMP/checkpoints/best.pt",
-            "policies/RFMP/checkpoints/best.pt",
+            "policies/EFMP_insertion_fixed_container_pose/checkpoints/best.pt",
+            "policies/RFMP_insertion_fixed_container_pose/checkpoints/best.pt",
         ],
     )
     long.add_argument("--dataset", default=None)

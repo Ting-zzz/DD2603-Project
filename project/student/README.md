@@ -1,52 +1,57 @@
-# RFMP for fixed-container insertion
+# Flow matching for RB-Y1 rod insertion
 
-**Terminal 1** — start the simulator and leave it running.
+We test whether rotation geometry helps the RB-Y1 insert and release a rod. Both policies learn to refine a noisy wrist pose into a demonstrated pose and gripper command.
+
+- **EFMP** (Euclidean) updates four quaternion components and normalizes the final quaternion.
+- **RFMP** (Riemannian) applies three-component rotation updates that keep the quaternion on the unit sphere.
+
+## Code structure
+
+| File | Role |
+|---|---|
+| [pose_flow_policy.py](pose_flow_policy.py) | Implements both policies and connects them to the course trainer, simulator and evaluator. |
+| [project.yaml](project.yaml) | Selects the dataset, policy class, training settings and checkpoint. |
+| [visualize_evaluation.py](visualize_evaluation.py) | Repeats simulator trials and plots success rates and wrist trajectories. |
+| [compute_theta.py](compute_theta.py) | Compares the demonstration’s start-to-end rotation (θ) with each policy’s final orientation error (θₑ). |
+
+Both policies use two consecutive wrist poses and container point-cloud observations to infer motion direction. `StockPoseCoordinates` gives the wrist and target a shared frame and scale for learning pose offsets. In all three insertion tasks, offline replay keeps each demo’s initial container cloud in place while the left hand moves the rod. The container rests on the table in the obstacle task. Live simulation uses fresh camera observations.
+
+## Run a saved policy
+
+Run commands from `project/` after the [course setup](../README.md). These examples use `RFMP_insertion_fixed_container_pose` and validation demo 11.
+
+**Terminal 1** — leave the simulator running.
 
 ```bash
 conda activate ./miniconda_env
 rby1-sim
 ```
 
-**Terminal 2** — watch held-out demonstrations.
+**Terminal 2** — run one trial from the control panel, then close the runner before evaluating.
 
 ```bash
 conda activate ./miniconda_env
-python student/pose_flow_policy.py run
+python student/pose_flow_policy.py run --demo 11
+python student/pose_flow_policy.py evaluate --demos validation
 ```
 
-**Terminal 2** — evaluate.
+To compare EFMP on the same starts, run
 
 ```bash
-python student/pose_flow_policy.py evaluate
+python student/pose_flow_policy.py evaluate --demos validation \
+  --checkpoint policies/EFMP_insertion_fixed_container_pose/checkpoints/best.pt
 ```
 
-**Terminal 2** — train.
+Each evaluation replaces `sim_evaluation.json` in the selected policy folder. A successful trial ends with the tip inside, the rod released and no safety stop (`rod_inside_and_free`). A safety stop counts as a failure and evaluation continues.
+
+The student launcher and [fixed-container benchmark](fixed_container_test/README.md) use `simulator.ee_step_scale` in [project.yaml](project.yaml) for local simulation. The current 1.25 setting allows 6.25 cm and 18.75° per command. Use 1.0 for the course limits of 5 cm and 15°.
+
+## Train a new policy
+
+In [project.yaml](project.yaml), set `dataset`, choose `student/pose_flow_policy.py:EFMP` or `student/pose_flow_policy.py:RFMP` for `policy.type`, and give `policy_name` a unique name. Training runs without the simulator.
 
 ```bash
-conda activate ./miniconda_env
 python student/pose_flow_policy.py train
 ```
 
-The launcher calls the course trainer after installing the coordinate and history steps. Training can run with the simulator closed.
-
-## What goes into one prediction?
-
-![RFMP flowchart showing how the current wrist pose and container embedding combine with the previous observation to predict one wrist pose and gripper command.](rfmp-flowchart.svg)
-
-The policy reads 26 values: 7 wrist-pose values and 6 container-embedding values now, plus the same 13 from the previous prediction. 
-
-It sends 8 values: an absolute wrist pose and a gripper command.
-
-The six camera values are three coordinates for the centre of the observed container cloud and three PCA components of its PointNet++ shape features. At the first prediction of each rollout, the current observation fills both slots. After that the history contains what the robot **observed** at the previous prediction. Gripper feedback is absent from the current input list. Demonstrated gripper **commands** are available as training labels.
-
-The controller receives **one absolute wrist pose and one gripper command** (8 numbers). Internally the network predicts the target as an offset from the measured wrist. Translation and grip use ordinary addition. Orientation uses a three-component rotation update composed with the wrist quaternion. That treatment of orientation is the Riemannian part.
-
-## How the code works
-
-1. **Prepare the demonstrations.** `train_policy()` adds two steps after the course preprocessing. First, `StockPoseCoordinates` recovers the measured wrist’s base-frame XYZ by undoing its scaling and adding the observed container centre back. The demonstrated target already uses the base frame. Both then use the measured wrist’s fitted XYZ offset and scale, so equal positions have equal numbers. `link_stock_normalizers()` supplies references to the course steps that hold the original wrist and container scaling values. Second, `PreviousObservation` pairs observations within each demonstration and resets history between rollouts.
-2. **Learn from a demonstrated command.** In `RFMP.loss()`, sample a noisy starting action around the measured wrist, pick a random flow time between 0 and 1, and move partway toward the demonstration’s command. Given the observation, intermediate action and flow time, the network learns the update still needed. If the demonstration commands open (`grip <= 0.36`), only the gripper component of the squared error gets **4×** weight. This applies to every open-labeled step. The network learns when to release.
-3. **Generate a command.** In `RFMP.predict()`, start with fresh noise at half the training spread (0.15 vs. 0.30). Hold the observation fixed and call `forward()` for 16 Euler steps. These are 16 internal refinements of one candidate. The runner converts the final XYZ back to metres and sends one command. With `chunk_size: 1` and `execute_steps: 1`, the policy gets a new observation before predicting again. The demonstration interval is 50 ms. Actual simulator command intervals can be longer.
-
-## TODOs:
-
-1. Update pose_flow_policy to work with euclidean. Should be very similar to what we have now, in the same pose_flow_policy
+The trainer selects `policies/<policy_name>/checkpoints/best.pt` by the lowest mean final wrist position error on offline validation rollouts. Restart the simulator after changing datasets so it loads the matching scene.

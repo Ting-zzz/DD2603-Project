@@ -14,10 +14,14 @@
 # =====================================================================================================
 
 # 0. Choose dataset
-dataset: datasets/insertion_container # options: datasets/insertion_container, datasets/insertion_fixed_container_pose, datasets/insertion_container_with_obstacle
+dataset: datasets/insertion_fixed_container_pose # options: datasets/insertion_container, datasets/insertion_fixed_container_pose, datasets/insertion_container_with_obstacle
+
+# Local rby1-sim only, via pose_flow_policy.py run/evaluate. Use 1.0 for course defaults.
+simulator:
+  ee_step_scale: 1.25  # 5 cm -> 6.25 cm and 15 degrees -> 18.75 degrees per command
 
 # 1. Your policy: what it is, what it sees, what it does
-policy_name: RFMP_new # Change to RFMP for Riemannian
+policy_name: RFMP_insertion_fixed_container_pose # Use <EFMP or RFMP>_<dataset folder name>
 
 policy:
   type: student/pose_flow_policy.py:RFMP # Change to RFMP for Riemannian

@@ -1,0 +1,9 @@
+# Dedicated local ports for the tabletop obstacle test.
+target = "sim"
+model = "a"
+
+[sim]
+address = "localhost:50054"
+variant = "rby1a_1.0"
+gripper_address = "localhost:5758"
+camera_address = "localhost:5760"

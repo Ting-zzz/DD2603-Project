@@ -1,6 +1,7 @@
 """Riemannian flow matching for wrist poses and gripper commands."""
 
 import argparse
+import json
 import math
 import os
 import runpy
@@ -472,8 +473,10 @@ def train_policy(config):
     ) # This puts measured wrist and target wrist positions in the same frame / coordinates
     course_pipeline_factory = Pipeline.from_config
     course_offline_rollout = evaluation.rollout
-    right_held_container = Path(config["dataset"]).name in {
-        "insertion_container", "insertion_fixed_container_pose",
+    # The left gripper carries the rod. The container stays in the right hand
+    # or stands on the table in the obstacle task.
+    stationary_container = Path(config["dataset"]).name in {
+        "insertion_container", "insertion_fixed_container_pose", "insertion_container_with_obstacle",
     }
 
     def build_training_pipeline(steps):
@@ -485,7 +488,7 @@ def train_policy(config):
         pipeline = saved["pipeline"]
         reset_observation_history(pipeline)
         if (
-            right_held_container
+            stationary_container
             and context is not None
             and CONTAINER_POINTCLOUD in context
             and evaluation.moved_arms(saved) == ["left"]
@@ -518,32 +521,90 @@ def stop_camera_worker(controller):
         vision_thread.join()
 
 
+def simulator_rollout(controller, course_rollout, scale, *args, **kwargs):
+    """Apply the two step limits only during a confirmed local simulator rollout."""
+    reset_observation_history(controller.pipeline)
+    if scale == 1.0:
+        return course_rollout(controller, *args, **kwargs)
+    if not 0 < scale <= 1.25:
+        raise ValueError("simulator.ee_step_scale must be in (0, 1.25].")
+    config = controller.config
+    if (
+        config.target != "sim"
+        or config.address not in (f"localhost:{config.sim_port}", f"127.0.0.1:{config.sim_port}")
+        or not controller.simulated()
+        or controller._sets_joints is not True
+    ):
+        raise RuntimeError("Custom step limits require a confirmed local rby1-sim reset.")
+
+    # Keep logged settings consistent and restore defaults between panel rollouts.
+    settings = controller._safety_configs.copy()
+    settings["max_ee_step"] *= scale
+    settings["max_ee_rotation_step_deg"] *= scale
+    distance = settings["max_ee_step"]
+    angle = settings["max_ee_rotation_step_deg"]
+    print(f"Simulator end-effector step limits: {distance:g} m, {angle:g} degrees")
+    with (
+        patch.object(controller, "_safety_configs", settings),
+        patch.object(controller.safety, "max_ee_step", distance),
+        patch.object(controller.safety, "max_ee_rotation_step", math.radians(angle)),
+    ):
+        return course_rollout(controller, *args, **kwargs)
+
+
 def evaluate_simulated_grasps():
     """Include the simulator's grasp state alongside its insertion-depth score."""
     import evaluate_sim
 
     course_score = evaluate_sim.task_result
+    course_last_pose = evaluate_sim.last_pose
     hands = None
+    stop_reason = None
+    stopped_poses = None
+    limits = None
     released_inside = []
 
     course_run = evaluate_sim.PolicyController.run
 
     def run(controller):
-        nonlocal hands
+        nonlocal hands, stop_reason, stopped_poses, limits
         course_run(controller)
         hands = controller._hands
+        if controller.logger.path is None:
+            raise KeyboardInterrupt
+        meta = json.loads((controller.logger.path / "meta.json").read_text())
+        ended = meta["ended"]
+        if ended == "stopped (Ctrl+C)":
+            raise KeyboardInterrupt
+        stop_reason = ended if ended.startswith("safety stop:") else None
+        limits = {key: meta["safety"][key] for key in ("max_ee_step", "max_ee_rotation_step_deg")}
+        # A rejected first command precedes the course logger's first wrist sample.
+        # Read the stopped simulator once for both wrists, only in that case.
+        stopped_poses = controller.get_observation().ee_poses if stop_reason and meta["steps"] == 0 else None
+
+    def last_pose(run, feature):
+        if stopped_poses is not None and feature in ("left.ee.pose", "right.ee.pose"):
+            return stopped_poses[feature.split(".")[0]]
+        return course_last_pose(run, feature)
 
     def score(objects, right_wrist, starts):
         result = course_score(objects, right_wrist, starts)  # Uses the rod tip and container geometry at the end of the run.
         holding = hands.request({"cmd": "state"})["holding"]
         free = "rod" not in holding.values()
-        success = result["rod_inside"] and free  # The tip can be inside while the fingers are still holding the rod.
-        result.update(rod_free_at_end=free, rod_inside_and_free=success)
+        success = result["rod_inside"] and free and stop_reason is None
+        result.update(rod_free_at_end=free, rod_inside_and_free=success,
+                      safety_stop=stop_reason is not None, stop_reason=stop_reason, step_limits=limits)
         released_inside.append(success)
+        if stop_reason:
+            print("Safety stop counted as a failed trial. Continuing evaluation.")
         print(f"Rod {'free' if free else 'held'} at end.")
         return result
 
-    with patch.object(evaluate_sim.PolicyController, "run", run), patch.object(evaluate_sim, "task_result", score):
+    with (
+        patch.object(evaluate_sim.PolicyController, "run", run),
+        patch.object(evaluate_sim, "last_pose", last_pose),
+        patch.object(evaluate_sim, "task_result", score),
+    ):
         evaluate_sim.main()
     print(f"Rod inside and released in {sum(released_inside)}/{len(released_inside)} runs.")
 
@@ -553,6 +614,7 @@ def run_in_simulator(command, course_args):
     script = PROJECT_ROOT / "scripts" / script_name
     course_rollout = ControlRobot._rollout
     course_run = ControlRobot.run
+    scale = float(load_project(PROJECT_CONFIG)["simulator"].get("ee_step_scale", 1.0))
 
     def simulator_run(controller, *args, **kwargs):
         try:
@@ -562,11 +624,10 @@ def run_in_simulator(command, course_args):
             stop_camera_worker(controller)
 
     def simulator_rollout_with_fresh_history(controller, *args, **kwargs):
-        reset_observation_history(controller.pipeline)
-        return course_rollout(controller, *args, **kwargs)
+        return simulator_rollout(controller, course_rollout, scale, *args, **kwargs)
 
-    # The course runner sends the commands and applies its safety limits. This launcher
-    # selects the simulator and resets history for each rollout.
+    # The course runner checks each command. Only the local simulator gets the
+    # configured step multiplier, scoped to one rollout at a time.
     os.environ["RBY1_TARGET"] = "sim"
     sys.path.insert(0, str(script.parent))
     sys.argv = [str(script), *course_args]

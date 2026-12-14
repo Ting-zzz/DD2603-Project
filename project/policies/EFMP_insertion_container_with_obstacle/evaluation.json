@@ -1,0 +1,116 @@
+{
+  "training": {
+    "final_distance": 0.03775797501099011,
+    "path_distance": 0.04428929665114349,
+    "straight_line_path_distance": 0.06214164038937468,
+    "per_demo": {
+      "demo 0": {
+        "final_distance": 0.024213279401944687,
+        "path_distance": 0.01797187734494998,
+        "straight_line_path_distance": 0.06883919935286194
+      },
+      "demo 1": {
+        "final_distance": 0.026641162267986573,
+        "path_distance": 0.06965445285793401,
+        "straight_line_path_distance": 0.05396565811460397
+      },
+      "demo 2": {
+        "final_distance": 0.032141722878071016,
+        "path_distance": 0.013330927068635133,
+        "straight_line_path_distance": 0.07206304124104664
+      },
+      "demo 3": {
+        "final_distance": 0.08029577680144831,
+        "path_distance": 0.08430397594343467,
+        "straight_line_path_distance": 0.05430690090735743
+      },
+      "demo 5": {
+        "final_distance": 0.011330125705705556,
+        "path_distance": 0.0084991167703312,
+        "straight_line_path_distance": 0.052279837701736706
+      },
+      "demo 7": {
+        "final_distance": 0.036635762952149264,
+        "path_distance": 0.07599621055323169,
+        "straight_line_path_distance": 0.05405045587214752
+      },
+      "demo 8": {
+        "final_distance": 0.01279249579141142,
+        "path_distance": 0.015884202481925916,
+        "straight_line_path_distance": 0.07279631038019153
+      },
+      "demo 9": {
+        "final_distance": 0.00078686133911306,
+        "path_distance": 0.06214420351314928,
+        "straight_line_path_distance": 0.05564962753105841
+      },
+      "demo 10": {
+        "final_distance": 0.05528466358879904,
+        "path_distance": 0.00529497174908594,
+        "straight_line_path_distance": 0.07082316244440223
+      },
+      "demo 11": {
+        "final_distance": 0.031278155942767144,
+        "path_distance": 0.07664525249189601,
+        "straight_line_path_distance": 0.0548302386910112
+      },
+      "demo 12": {
+        "final_distance": 0.03339998545528645,
+        "path_distance": 0.012126871943952221,
+        "straight_line_path_distance": 0.06992709931319528
+      },
+      "demo 13": {
+        "final_distance": 0.13409263647459727,
+        "path_distance": 0.11524647791335658,
+        "straight_line_path_distance": 0.05709819911673585
+      },
+      "demo 14": {
+        "final_distance": 0.022531858003730226,
+        "path_distance": 0.011771449620151178,
+        "straight_line_path_distance": 0.06673292130770904
+      },
+      "demo 15": {
+        "final_distance": 0.012988784973332411,
+        "path_distance": 0.07500413310849635,
+        "straight_line_path_distance": 0.061789257070699516
+      },
+      "demo 16": {
+        "final_distance": 0.08415171321058126,
+        "path_distance": 0.031051655027098106,
+        "straight_line_path_distance": 0.06879838810978597
+      },
+      "demo 17": {
+        "final_distance": 0.03825677798717101,
+        "path_distance": 0.0672838593975877,
+        "straight_line_path_distance": 0.04904341755842026
+      },
+      "demo 18": {
+        "final_distance": 0.005063812412737226,
+        "path_distance": 0.010708405284223304,
+        "straight_line_path_distance": 0.07341417190640608
+      }
+    }
+  },
+  "validation": {
+    "final_distance": 0.023777763347602513,
+    "path_distance": 0.036338948758334245,
+    "straight_line_path_distance": 0.0630133795862258,
+    "per_demo": {
+      "demo 4": {
+        "final_distance": 0.0373819655179886,
+        "path_distance": 0.02547352878006555,
+        "straight_line_path_distance": 0.06482822282580623
+      },
+      "demo 6": {
+        "final_distance": 0.01998836716618426,
+        "path_distance": 0.008493344120485342,
+        "straight_line_path_distance": 0.06888255390048623
+      },
+      "demo 19": {
+        "final_distance": 0.013962957358634683,
+        "path_distance": 0.07504997337445184,
+        "straight_line_path_distance": 0.05532936203238495
+      }
+    }
+  }
+}

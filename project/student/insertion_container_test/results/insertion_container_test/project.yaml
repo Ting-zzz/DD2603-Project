@@ -1,0 +1,56 @@
+# =====================================================================================================
+#  student/project.yaml: run these commands from the top of the repository.
+#  The student launcher adds pose coordinates and observation history to the course pipeline.
+#
+#    python student/pose_flow_policy.py train
+#    python student/pose_flow_policy.py run
+#    python student/pose_flow_policy.py evaluate
+#
+#  Anything not set here comes from configs/defaults.yaml (the task, the data preparation, the robot):
+#  the same for everyone, so policies stay comparable. To change one of those, copy just that
+#  setting here.
+#  Setting anything via the command line will override these (e.g. `--demo 24`).
+#  {policy_name} below is replaced by its value.
+# =====================================================================================================
+
+# 0. Choose dataset
+dataset: datasets/insertion_fixed_container_pose # options: datasets/insertion_container, datasets/insertion_fixed_container_pose, datasets/insertion_container_with_obstacle
+
+# Local rby1-sim only, via pose_flow_policy.py run/evaluate. Use 1.0 for course defaults.
+simulator:
+  ee_step_scale: 1.25  # 5 cm -> 6.25 cm and 15 degrees -> 18.75 degrees per command
+
+# 1. Your policy: what it is, what it sees, what it does
+policy_name: RFMP_insertion_fixed_container_pose # Use <EFMP or RFMP>_<dataset folder name>
+
+policy:
+  type: student/pose_flow_policy.py:RFMP # Change to RFMP for Riemannian
+  hidden: [256, 256]
+  source_std: 0.3 # inference uses half the training spread (Only god knows why it was necessary)
+  release_weight: 2.0 # An open command in the demo gives its gripper error 4× weight. All other errors keep weight 1.
+  initialization_seed: 0
+  input_features: [left.ee.pose, container.embedding, rfmp.context]
+  embedding_dim: 3 # three centroid coordinates plus three PointNet++ PCA components
+  output_features: [left.commands.arm.ee.pose, left.commands.gripper]
+  chunk_size: 1 # how many actions the policy predicts at once (action chunking)
+  execute_steps: 1 # how many of the predicted actions the robot runs before the next prediction
+# 2. Training
+training:
+  epochs: 300
+  batch_size: 256
+  lr: 0.0001
+  weight_decay: 0.0001 # pulls the weights towards zero (AdamW)
+  seed: 0
+  checkpoint_every: 100
+  rollout_every: 25
+
+# 3. Running a trained policy in the simulator
+run:
+  checkpoint: policies/{policy_name}/checkpoints/best.pt
+  duration: 40
+
+# 4. Scoring a trained policy in the simulator
+evaluate:
+  checkpoint: policies/{policy_name}/checkpoints/best.pt
+  duration: 40
+  demos: validation # "validation", "all", or a list such as [24, 27]

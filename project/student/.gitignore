@@ -1,0 +1,10 @@
+# Timestamped benchmark sessions stay local until given a name for sharing.
+/*_test/results/[0-9]*
+
+# Named sessions publish the scores and plotting ZIP. Keep raw logs, checkpoint
+# copies and the uncompressed trajectory data locally for resuming and analysis.
+/*_test/results/*/pass_*/
+/*_test/results/*/incomplete_*/
+/*_test/results/*/*.pt
+/*_test/results/*/*_sim_evaluation*.json
+/*_test/results/*/trajectories.csv

@@ -1,0 +1,9 @@
+# A dedicated local simulator for the varying-container benchmark.
+target = "sim"
+model = "a"
+
+[sim]
+address = "localhost:50053"
+variant = "rby1a_1.0"
+gripper_address = "localhost:5658"
+camera_address = "localhost:5660"

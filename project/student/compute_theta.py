@@ -10,11 +10,11 @@ Quaternions in the logs are [w, x, y, z]. q and −q are the same rotation.
 From project/:
 
   python student/compute_theta.py \\
-      --json policies/RFMP/sim_evaluation_repeats.json
+      --json policies/RFMP_insertion_fixed_container_pose/sim_evaluation_repeats.json
 
   python student/compute_theta.py \\
-      --json policies/RFMP/sim_evaluation_repeats.json \\
-      --json-b policies/EFMP/sim_evaluation_repeats.json
+      --json policies/RFMP_insertion_fixed_container_pose/sim_evaluation_repeats.json \\
+      --json-b policies/EFMP_insertion_fixed_container_pose/sim_evaluation_repeats.json
 """
 
 from __future__ import annotations
@@ -196,7 +196,8 @@ def load_eval(path: Path, project: Path, dataset: Path, frame: str = "world") ->
 
 
 def bin_index(theta: float) -> int:
-    i = int(np.searchsorted(BINS, theta, side="right") - 1)
+    # Quaternion conversion can return 119.99999999999999° for an exact 120° start.
+    i = int(np.searchsorted(BINS, round(theta, 9), side="right") - 1)
     return min(max(i, 0), len(BIN_NAMES) - 1)
 
 
@@ -376,7 +377,7 @@ def main():
     elif args.json:
         out = resolve_eval_json(args.json).parent / "plots"
     else:
-        out = ROOT / "policies" / "RFMP" / "plots"
+        out = ROOT / "policies" / "RFMP_insertion_fixed_container_pose" / "plots"
     if not out.is_absolute():
         out = ROOT / out
     out.mkdir(parents=True, exist_ok=True)

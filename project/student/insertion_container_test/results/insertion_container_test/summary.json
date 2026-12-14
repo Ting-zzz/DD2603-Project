@@ -1,0 +1,46 @@
+{
+  "EFMP": {
+    "30": {
+      "completions": 28,
+      "trials": 35,
+      "safety_stops": 0
+    },
+    "90": {
+      "completions": 28,
+      "trials": 35,
+      "safety_stops": 0
+    },
+    "120": {
+      "completions": 28,
+      "trials": 35,
+      "safety_stops": 0
+    },
+    "150": {
+      "completions": 28,
+      "trials": 35,
+      "safety_stops": 0
+    }
+  },
+  "RFMP": {
+    "30": {
+      "completions": 35,
+      "trials": 35,
+      "safety_stops": 0
+    },
+    "90": {
+      "completions": 28,
+      "trials": 35,
+      "safety_stops": 0
+    },
+    "120": {
+      "completions": 25,
+      "trials": 35,
+      "safety_stops": 1
+    },
+    "150": {
+      "completions": 28,
+      "trials": 35,
+      "safety_stops": 0
+    }
+  }
+}
